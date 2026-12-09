@@ -1,0 +1,17 @@
+' strawberry' is token 41236 of 50257
+its row has 768 numbers
+first five: -0.109 0.146 0.055 -0.002 0.057
+
+---- Part B ----
+tiktoken 0.14.0 on Python 3.11.9
+GPT-2 table dtype: F32 | 4 bytes a number: True
+GPT-2 the strawberry tokens: [41236] (one token)
+GPT-2 file: 548,105,171 bytes = 548 MB | Try it reads 17,363 bytes = 17 KB
+GPT-2 config.json: vocab_size 50257 | n_embd 768
+GPT-2 parameters, counted from the file's shapes without the 12 masks: 124,439,808
+distance cat-dog 3.07 | cat-the 3.76 | cat closer to dog: True
+cosine cat-dog 0.55 | cat-the 0.21 | cat closer to dog: True
+unsloth/Meta-Llama-3.1-8B | rows 128,256 | numbers a row 4,096 | table 525,336,576 | total 8,030,261,248 | table share 6.5% | the rest 93.5%
+unsloth/Meta-Llama-3.1-8B | layers 32 | tie_word_embeddings False (a second table at the end) | added up from config.json 8,030,261,248 | same as the total: True
+unsloth/Meta-Llama-3.1-70B | rows 128,256 | numbers a row 8,192 | table 1,050,673,152 | total 70,553,706,496 | table share 1.5% | the rest 98.5%
+unsloth/Meta-Llama-3.1-70B | layers 80 | tie_word_embeddings False (a second table at the end) | added up from config.json 70,553,706,496 | same as the total: True
