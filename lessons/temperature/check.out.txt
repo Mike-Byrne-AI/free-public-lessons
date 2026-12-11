@@ -1,0 +1,22 @@
+0.5  floor 24.9%  bed 18.2%  couch 12.5%
+1  floor 7.6%  bed 6.5%  couch 5.4%
+2  floor 0.6%  bed 0.5%  couch 0.5%
+
+---- Part B ----
+torch 2.15.0+cpu | transformers 5.25.1 | Python 3.11.9
+scores: 50,257 | the top one: -80.65 | all below zero: True
+softmax(scores / t) is equation 4: True
+temperature 0.1 | chances add up to 100% | ' floor' 78.635%, ' bed' 16.394%, ' couch' 2.494% | the other 50,254 tokens share 2.5%
+temperature 0.5 | chances add up to 100% | ' floor' 24.928%, ' bed' 18.218%, ' couch' 12.501% | the other 50,254 tokens share 44.4%
+temperature 1 | chances add up to 100% | ' floor' 7.636%, ' bed' 6.528%, ' couch' 5.407% | the other 50,254 tokens share 80.4%
+temperature 2 | chances add up to 100% | ' floor' 0.551%, ' bed' 0.509%, ' couch' 0.464% | the other 50,254 tokens share 98.5%
+' floor' from temperature 2 down to 0.1: ['0.6%', '1.8%', '7.6%', '16.4%', '24.9%', '44.5%', '78.6%'] | always rising: True
+temperature 1 | tokens to cover 50%: 17 | cover at 16 and 17 : 49.5813% 50.4062%
+temperature 1 | tokens to cover 90%: 728 | cover at 727 and 728 : 89.9984% 90.0080%
+temperature 2 | tokens to cover 50%: 1,996 | cover at 1995 and 1996 : 49.9916% 50.0008%
+temperature 2 | tokens to cover 90%: 15,483 | cover at 15482 and 15483 : 89.9997% 90.0008%
+10,000 picks at temperature 1: ' floor' came up 723 times = 7.2% | different tokens picked: 1536
+10,000 picks at temperature 0.1: ' floor' came up 7878 times | different tokens picked: 6 | ' floor' 7878, ' bed' 1590, ' couch' 268, ' ground' 179, ' edge' 82, ' table' 3
+temperature 0.05 | the likeliest token: ' floor' 95.69081%
+temperature 0.01 | the likeliest token: ' floor' 99.99998%
+the likeliest token, the one temperature 0 takes every time: ' floor'

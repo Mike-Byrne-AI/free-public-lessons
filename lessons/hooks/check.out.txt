@@ -1,0 +1,22 @@
+README.md 2 Locked: ask the owner first.
+notes.md 0 allowed
+
+---- Part B ----
+Python 3.11.9
+the settings in README.md are valid JSON: True | matcher: Edit|Write
+a Windows path to README.md, by the Write tool: 2
+hook events in the guide's table: 35 | first SessionStart | last SessionEnd | PreToolUse in it: True
+quote found, guide: deterministic control: True
+quote found, guide: exit 2 blocks: True
+quote found, guide: stderr becomes feedback: True
+quote found, guide: shell commands get past an Edit hook: True
+quote found, guide: other exit codes let the action proceed: True
+quote found, guide: exit 0 doesn't approve the call: True
+quote found, guide: a UserPromptSubmit hook adds context: True
+quote found, guide: Claude can write the hook for you: True
+quote found, reference: a hook edit is picked up mid-session: True
+quote found, guide: deny holds in every permission mode: True
+quote found, memory: context, not enforced: True
+quote found, memory: no guarantee: True
+quote found, memory: specific and concise: True
+live: claude 2.1.330 (Claude Code) | Edit denied: True | README.md unchanged: True | the hook's message in the reply: True

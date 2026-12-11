@@ -35,6 +35,18 @@
 </header>
 <h2 id="lessons-h">Lessons, newest first</h2>
 <ul class="cards" id="lessons" aria-labelledby="lessons-h">
+<li class="card" data-slug="hooks">
+<div class="head"><div class="badges"><span class="badge kind">No. 05</span><span class="badge">Released 2026-12-10</span></div><h3><a href="hooks/">Hooks: asking an AI agent vs stopping it</a></h3></div>
+<a class="title has-reel" href="hooks/" aria-label="Hooks: asking an AI agent vs stopping it"><span class="art cover" aria-hidden="true"><img src="hooks/cover.png" width="1080" height="1920" alt=""><span class="play"></span></span><span class="art pic"><img src="hooks/picture.svg" width="894" height="797" alt="The AI model asks to edit README.md. An instruction, never edit README.md, in CLAUDE.md, goes into the model as something it reads: a request, which the model decides on. A hook sits on the path between the model and the file, and blocks the edit before it runs."></span></a>
+</li>
+<li class="card" data-slug="temperature">
+<div class="head"><div class="badges"><span class="badge kind">No. 04</span><span class="badge">Released 2026-12-10</span></div><h3><a href="temperature/">Temperature: how AI picks each next token</a></h3></div>
+<a class="title has-reel" href="temperature/" aria-label="Temperature: how AI picks each next token"><span class="art cover" aria-hidden="true"><img src="temperature/cover.png" width="1080" height="1920" alt=""><span class="play"></span></span><span class="art pic"><img src="temperature/picture.svg" width="925" height="945" alt="After &quot;The cat sat on the&quot;, GPT-2 gives floor a 7.6% chance, bed 6.5% and couch 5.4% at temperature 1, and one token is picked by chance. At temperature 0.5 the same three get 24.9%, 18.2% and 12.5%: the order stays, and the chance piles onto the top tokens."></span></a>
+</li>
+<li class="card" data-slug="token-cost">
+<div class="head"><div class="badges"><span class="badge kind">No. 03</span><span class="badge">Released 2026-12-09</span></div><h3><a href="token-cost/">Token cost: why rare words take AI more work</a></h3></div>
+<a class="title has-reel" href="token-cost/" aria-label="Token cost: why rare words take AI more work"><span class="art cover" aria-hidden="true"><img src="token-cost/cover.png" width="1080" height="1920" alt=""><span class="play"></span></span><span class="art pic"><img src="token-cost/picture.svg" width="891" height="830" alt="In Morse code, E, the most common letter in English, is one dot, and Z, the rarest, is four marks: dash, dash, dot, dot. In GPT-2, the common word Hello, with a space in front, is one token, and the rare word Cheerio is three: Che, er and io. Every token costs the model the same work, so the rare word takes three times the work."></span></a>
+</li>
 <li class="card" data-slug="embeddings">
 <div class="head"><div class="badges"><span class="badge kind">No. 02</span><span class="badge">Released 2026-12-09</span></div><h3><a href="embeddings/">Embeddings: a token becomes a list of numbers</a></h3></div>
 <a class="title has-reel" href="embeddings/" aria-label="Embeddings: a token becomes a list of numbers"><span class="art cover" aria-hidden="true"><img src="embeddings/cover.png" width="1080" height="1920" alt=""><span class="play"></span></span><span class="art pic"><img src="embeddings/picture.svg" width="931" height="830" alt="In GPT-2, the token strawberry, with a space in front, has a number. That number is only a name tag. The model finds the token's row in a table of 50,257 rows it learned in training, and takes that row: a list of 768 numbers, the token's embedding."></span></a>

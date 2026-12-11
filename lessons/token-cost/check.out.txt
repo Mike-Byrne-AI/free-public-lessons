@@ -1,0 +1,23 @@
+' Hello' -> [' Hello']
+' Cheerio' -> [' Che', 'er', 'io']
+' Helo' -> [' Hel', 'o']
+'HELLO' -> ['HE', 'LL', 'O']
+' Hello!' -> [' Hello', '!']
+
+---- Part B ----
+tiktoken 0.14.0 on Python 3.11.9
+' Hello' is 1 token(s) in GPT-2's tokenizer
+' Cheerio' is 3 token(s) in GPT-2's tokenizer
+' Helo' is 2 token(s) in GPT-2's tokenizer
+'HELLO' is 3 token(s) in GPT-2's tokenizer
+' Hello!' is 2 token(s) in GPT-2's tokenizer
+the pieces 'er' and 'io' have 2 letters each: 2 2
+GPT-2 config.json: vocab_size 50,257 | n_layer 12 | n_embd 768 | n_positions 1,024 | tokenizer's list 50,257 | same: True
+GPT-2 grids a layer: [('attn.c_attn.weight', [768, 2304]), ('attn.c_proj.weight', [768, 768]), ('mlp.c_fc.weight', [768, 3072]), ('mlp.c_proj.weight', [3072, 768])]
+GPT-2 layers in the file: 12 | multiplications a layer: 7,077,888 | all layers the same: True
+GPT-2 multiplications a token in its layers: 84,934,656 = about 85 million
+a word of 3 tokens: 254,803,968 = 3 times the work of a word of 1 token
+Llama 3.1 8B | layers 32 | numbers a list 4,096 | multiplications a layer 218,103,808 | a token in its layers 6,979,321,856 = about 7 billion
+Morse E = . | 1 mark(s)
+Morse T = - | 1 mark(s)
+Morse Z = --.. | 4 mark(s)

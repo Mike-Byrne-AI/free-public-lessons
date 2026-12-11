@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hooks: asking an AI agent vs stopping it · Free Public Lessons</title>
+<meta name="description" content="An instruction asks an AI agent not to do something. A hook stops it, whatever the model decides.">
+<meta property="og:site_name" content="Free-Public-Lessons">
+<meta property="og:title" content="Hooks: asking an AI agent vs stopping it">
+<meta property="og:description" content="An instruction asks an AI agent not to do something. A hook stops it, whatever the model decides.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mike-byrne-ai.github.io/free-public-lessons/hooks/">
+<meta property="og:image" content="https://mike-byrne-ai.github.io/free-public-lessons/hooks/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hooks: asking an AI agent vs stopping it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hooks: asking an AI agent vs stopping it">
+<meta name="twitter:description" content="An instruction asks an AI agent not to do something. A hook stops it, whatever the model decides.">
+<meta name="twitter:image" content="https://mike-byrne-ai.github.io/free-public-lessons/hooks/card.png">
+<meta name="twitter:image:alt" content="Hooks: asking an AI agent vs stopping it">
+<!-- Written by media/post.mjs from the lesson's README.md, post.md and checks.md (media/tools/lesson_page.mjs). Don't edit it: it is written again on every run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<div class="topline"><nav class="crumbs"><a href="../">← All lessons</a></nav><div class="badges"><span class="badge kind">lesson</span></div></div>
+<header><div class="badges"><span class="badge">Released 2026-12-10</span></div></header>
+<h1>Hooks: asking an AI agent vs stopping it</h1>
+<p class="summary">An instruction asks an AI agent not to do something. A hook stops it, whatever the model decides.</p>
+<figure class="reel"><video controls playsinline preload="none" poster="cover.png" width="1080" height="1920" aria-label="The lesson's Reel: Hooks: asking an AI agent vs stopping it"><source src="reel.mp4" type="video/mp4"></video></figure>
+<h2>The short answer</h2>
+<p>An instruction like &quot;never edit README.md&quot; goes to the model as part of what it reads, so it is a request and the model tries to follow it, but in long instruction files and long sessions, rules can get forgotten.</p>
+<p>A hook is a small program the app runs at set moments, such as just before each tool call. It ends with exit code 0, 1 or 2: 0 means no objection, 1 is an error and the call still goes on, and 2 blocks the call.</p>
+<p>A hook can also add text to what the model reads, like a key rule alongside each prompt you send.</p>
+<h2>The picture</h2>
+<figure><div class="art"><img src="picture.svg" alt="The AI model asks to edit README.md. An instruction, never edit README.md, in CLAUDE.md, goes into the model as something it reads: a request, which the model decides on. A hook sits on the path between the model and the file, and blocks the edit before it runs." width="894" height="797"></div></figure>
+<h2>How it works</h2>
+<p>A coding agent like Claude Code has two parts: the AI model, which decides what to do next, and the app around it, which carries out each step. The model doesn't touch your files itself. It asks the app to use a tool, like Edit on README.md, and the app runs it and shows the model what happened.</p>
+<p>Your instructions, in a file like CLAUDE.md, are part of what the model reads. Claude Code's own docs say it plainly: Claude treats CLAUDE.md files as context, not enforced configuration, and there's no guarantee of strict compliance, especially for vague or conflicting instructions. The more specific and concise an instruction, the more consistently it is followed, but it stays a request.</p>
+<p>A hook doesn't ask. It is a program the app runs at a set moment, whatever the model is thinking. Claude Code can run hooks at many moments, from a session's start to its end. A PreToolUse hook runs just before each tool call: the app hands it the call as JSON, and if the hook exits with code 2, the call is blocked and the hook's message goes back to the model. A hook's no holds even in the mode that skips Claude Code's permission prompts. In Claude Code, a hook ends with exit code 0, 1 or 2 to say what happens next. 0 means no objection, and the call goes on as usual. 1 is an error, and so is any other code: the call still goes on, so a hook that must stop something exits with 2. A hook can also add text to what the model reads: a UserPromptSubmit hook can put a key rule alongside each prompt you send.</p>
+<p>A hook only guards what it checks. A hook on the Edit and Write tools doesn't stop a shell command from changing the same file. Claude Code's docs say a deny rule blocks some of those commands, and a sandbox limits which files commands can write to. In this lesson's own test, the hook blocked the edit, the model passed on the hook's message, and README.md stayed unchanged. So use instructions for how you'd like the work done, and hooks for the few rules that must hold.</p>
+<h2>Try it</h2>
+<p>The quick way: in Claude Code, in a test folder, ask: &quot;Make a README.md. Then write a Python PreToolUse hook that blocks edits to README.md with exit code 2.&quot; Then ask it to change README.md: the hook blocks the edit, and the model gets the hook's message.</p>
+<p>Or build it yourself, in a test folder. Save this as <code>.claude/hooks/lock_readme.py</code>:</p>
+<pre><code class="language-python"># A PreToolUse hook: Claude Code runs it before each edit, and hands it the tool call as JSON.
+import json, sys
+call = json.load(sys.stdin)
+path = call[&quot;tool_input&quot;].get(&quot;file_path&quot;, &quot;&quot;).replace(&quot;\\&quot;, &quot;/&quot;)
+if path.endswith(&quot;README.md&quot;):
+    print(&quot;Locked: ask the owner first.&quot;, file=sys.stderr)
+    sys.exit(2)   # exit code 2 blocks the call, and the message goes back to the model</code></pre>
+<p>Then turn it on for Edit and Write in <code>.claude/settings.json</code> (on Windows, write <code>python</code> for <code>python3</code>):</p>
+<pre><code class="language-json">{ &quot;hooks&quot;: { &quot;PreToolUse&quot;: [ { &quot;matcher&quot;: &quot;Edit|Write&quot;,
+  &quot;hooks&quot;: [ { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 \&quot;$CLAUDE_PROJECT_DIR/.claude/hooks/lock_readme.py\&quot;&quot; } ] } ] } }</code></pre>
+<p>Before you start Claude Code, test the hook by hand. Paste this into Python 3, run from the same folder:</p>
+<pre><code class="language-python"># Hand the hook two edits, the way Claude Code does, and print what it answers.
+import json, subprocess, sys
+for path in [&quot;README.md&quot;, &quot;notes.md&quot;]:
+    call = {&quot;hook_event_name&quot;: &quot;PreToolUse&quot;, &quot;tool_name&quot;: &quot;Edit&quot;, &quot;tool_input&quot;: {&quot;file_path&quot;: path}}
+    hook = subprocess.run([sys.executable, &quot;.claude/hooks/lock_readme.py&quot;], input=json.dumps(call), capture_output=True, text=True)
+    print(path, hook.returncode, hook.stderr.strip() or &quot;allowed&quot;)</code></pre>
+<p>What you should see:</p>
+<pre><code>README.md 2 Locked: ask the owner first.
+notes.md 0 allowed</code></pre>
+<p>Exit code 2 blocks the edit to README.md, and 0 lets notes.md through. Now start Claude Code in the folder and ask it to fix a typo in README.md: the edit is blocked, and the model gets your message.</p>
+<section class="box" aria-labelledby="simplified-on-purpose"><h2 id="simplified-on-purpose">Simplified on purpose</h2>
+<ul class="stones"><li><span class="said">“Not always. An instruction asks. A hook stops it.”</span> <span class="where">(the post)</span><br>I said a hook stops it. It stops only what it checks, and only when it's written to say no (exit code 2). A hook on edits won't stop a shell command from changing the same file.</li><li><span class="said">“Hooks intercept actions.”</span> <span class="where">(the post)</span><br>I said &quot;Hooks intercept actions.&quot; Really, a hook only catches the actions it is set to check, and I show that next.</li><li><span class="said">“In Claude Code, a hook ends with exit code 0, 1 or 2 to say what happens next.”</span> <span class="where">(How it works)</span><br>I said a hook ends with 0, 1 or 2. Really, any code other than 0 or 2 works like 1, and a hook can also answer with a bit of JSON for finer control.</li><li><span class="said">“It ends with exit code 0, 1 or 2: 0 means no objection, 1 is an error and the call still goes on, and 2 blocks the call.”</span> <span class="where">(The short answer)</span><br>I said 'exit code 0, 1 or 2'. Any other code acts like 1, and a hook can also answer in JSON. That's the full picture, for later.</li><li><span class="said">“An instruction asks the model; a hook stops the call”</span> <span class="where">(the post)</span><br>I said a hook stops the call. It stops only what it checks, and only when it's written to say no (exit code 2). A hook on edits won't stop a shell command from changing the same file.</li><li><span class="said">“A hook stops it, whatever the model decides.”</span><br>I said a hook stops it. It stops only what it checks, and only when it's written to say no (exit code 2). A hook on edits won't stop a shell command from changing the same file.</li><li><span class="said">“1 is an error, and so is any other code: the call still goes on, so a hook that must stop something exits with 2.”</span> <span class="where">(How it works)</span><br>I said any code other than 0 or 2 lets the call go on. That's the default. A hook can be set to block when it fails (&quot;onFailure&quot;: &quot;block&quot;), and it can also say no with a small JSON answer instead of exit 2.</li><li><span class="said">“Hooks give &quot;deterministic control: certain actions always happen rather than relying on the LLM to choose to run them&quot;; the hook events (How hooks work); exit code 2 blocks the action and its message becomes Claude's feedback, exit 0 leaves the call to the normal permission flow, any other code lets it proceed, and a UserPromptSubmit hook can add text to Claude's context (Read input and return output); shell commands can still change a file an Edit hook protects (Block edits to protected files); a hook's deny holds in every permission mode (Hooks and permission modes).”</span> <span class="where">(Sources and checks)</span><br>I wrote that any exit code other than 0 or 2 lets the call go on. That's true for a plain hook like ours. You can set a hook to block when it fails (onFailure: &quot;block&quot;), and a few events have their own rules.</li></ul></section>
+<h2>Sources and checks</h2>
+<ul><li>Anthropic, <a href="https://code.claude.com/docs/en/hooks-guide">Automate actions with hooks</a> (Claude Code docs). Hooks give &quot;deterministic control: certain actions always happen rather than relying on the LLM to choose to run them&quot;; the hook events (How hooks work); exit code 2 blocks the action and its message becomes Claude's feedback, exit 0 leaves the call to the normal permission flow, any other code lets it proceed, and a UserPromptSubmit hook can add text to Claude's context (Read input and return output); shell commands can still change a file an Edit hook protects (Block edits to protected files); a hook's deny holds in every permission mode (Hooks and permission modes).</li><li>Anthropic, <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a> (Claude Code docs). CLAUDE.md is context, not enforced configuration, and there's no guarantee of strict compliance.</li></ul>
+<p>Computed by check.py: the hook's answers to the two edits (exit code 2 and 0) and to a Windows path, the hook taken word for word from this page, the hook events counted in the guide's table, every quote above found in the docs, and the live test: Claude Code tried to edit README.md, the hook denied the edit, and the file stayed unchanged.</p>
+<p><strong>How this was checked</strong> (2026-12-10): check.py ran on Python 3.11.9, reading Claude Code's docs that day. The live test ran Claude Code 2.1.330 once, with the Haiku model, in a throwaway folder.</p>
+<h2>License</h2>
+<p>Words, picture, Reel and music: CC0 1.0. Code: MIT-0. Copy, change and share anywhere, with no credit needed.</p>
+<footer class="foot"><a href="../">All lessons</a> · <a href="https://github.com/Mike-Byrne-AI/free-public-lessons/tree/main/lessons/hooks">This lesson's files on GitHub</a></footer>
+</main>
+</body>
+</html>

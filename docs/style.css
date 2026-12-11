@@ -72,7 +72,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 .btn:hover { border-color: var(--accent); }
 footer, .foot { margin-top: 3rem; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1rem; }
 /* the home page's lessons, newest first: each lesson's picture, title and first line, the whole card a link */
-.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 48px; }
 .card { margin: 0; }
 .card .badges { margin: 0 0 6px; }
 .card a.title { display: block; color: var(--text); text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
