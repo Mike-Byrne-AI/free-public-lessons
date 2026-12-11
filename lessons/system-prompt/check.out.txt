@@ -1,0 +1,36 @@
+The model read 34 tokens:
+system prompt  16 ████████████████
+who's speaking 13 █████████████
+your question   5 █████
+It said: I am Qwen, a large language model…
+As Pip: I am Pip, a friendly and helpful…
+
+---- Part B ----
+torch 2.15.0+cpu | transformers 5.25.1 | Python 3.11.9 | device: CPU
+the stream the model read, whole:
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+What is your name?<|im_end|>
+<|im_start|>assistant
+Try it's full replies | Qwen: I am Qwen, a large language model created by Alibaba Cloud. My name is simply "Qwen". | Pip: I am Pip, a friendly and helpful assistant made by a small bakery.
+the tokens the model read: ['<|im_start|>', 'system', '\n', 'You', ' are', ' Q', 'wen', ',', ' created', ' by', ' Alibaba', ' Cloud', '.', ' You', ' are', ' a', ' helpful', ' assistant', '.', '<|im_end|>', '\n', '<|im_start|>', 'user', '\n', 'What', ' is', ' your', ' name', '?', '<|im_end|>', '\n', '<|im_start|>', 'assistant', '\n']
+of 34 tokens: 16 the system prompt, 5 yours, 13 marking who speaks ( 3 <|im_start|>, 2 <|im_end|>, 3 role names, 5 line breaks )
+the system prompt is in what the model read: True
+the chat template holds the default line: True | only when the first message isn't a system message: True
+with our system prompt, Qwen's default line is gone: True | tokens read: 30
+Claude Sonnet 5.5, a 50,000-token chat: warm cache $0.005, cold cache (worked out and stored again) $0.125 | cold is 25 times as much as warm
+Claude Code 2.1.330 (Claude Code): 44,893 tokens sent for a one-line question | the tool list about 39,758 | the system prompt about 2,118 | the rest (instruction files, the question) 3,017
+Claude Sonnet 5.5's app system prompt, newest on the page: November 9, 2026 | 3894 words | 4 dated versions on the page
+its top sections: ['claude_behavior', 'product_information', 'refusal_handling', 'legal_and_financial_advice', 'medical_guidance', 'tone_and_formatting', 'lists_and_bullets', 'user_wellbeing', 'provide_crisis_resources', 'anthropic_reminders', 'evenhandedness', 'responding_to_mistakes_and_criticism']
+Qwen2.5-0.5B-Instruct: license apache-2.0 | revision 7ae5576
+quote found, Anthropic: a system prompt in its apps: True
+quote found, Anthropic: the published version: True
+quote found, Hugging Face: a token sequence: True
+quote found, Claude Code: at the start of every session: True
+quote found, Claude Code: a user message: True
+quote found, Claude Code: no guarantee: True
+quote found, Wallace et al.: the same priority: True
+quote found, Wallace et al.: lower-privileged: True
+quote found, Anthropic constitution: operators: True
+quote found, Anthropic constitution: not strict: True
