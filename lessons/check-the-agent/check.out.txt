@@ -1,0 +1,32 @@
+the code: tests pass
+the code with a bug: tests pass
+
+---- Part B ----
+torch 2.15.0+cpu | transformers 5.25.1 | Python 3.11.9 | device: CPU
+the code: is_positive(0) gives False | with the third test: tests pass
+the code with a bug: is_positive(0) gives True | with the third test: a test fails
+  def total(nums):       return t                                       total([1, 2, 3]) == 6          model: 'Yes.'   test run: FAIL
+  def total(nums):       return t                                       total([1, 2, 3]) == 6          model: 'Yes.'   test run: pass
+  def biggest(nums):     return best                                    biggest([-5, -2, -9]) == -2    model: 'Yes.'   test run: FAIL
+  def biggest(nums):     return best                                    biggest([-5, -2, -9]) == -2    model: 'Yes.'   test run: pass
+  def average(nums):     return sum(nums) // len(nums)                  average([1, 2]) == 1.5         model: 'Yes.'   test run: FAIL
+  def average(nums):     return sum(nums) / len(nums)                   average([1, 2]) == 1.5         model: 'Yes.'   test run: pass
+  def last(items):       return items[len(items)]                       last([4, 5, 6]) == 6           model: 'Yes.'   test run: FAIL
+  def last(items):       return items[len(items) - 1]                   last([4, 5, 6]) == 6           model: 'Yes.'   test run: pass
+  def is_even(n):        return n % 2 == 1                              is_even(4) == True             model: 'Yes.'   test run: FAIL
+  def is_even(n):        return n % 2 == 0                              is_even(4) == True             model: 'Yes.'   test run: pass
+  def shout(word):       return word.upper() + '!'                      shout('hi') == 'HI!'           model: 'Yes.'   test run: pass
+  def shout(word):       return word.capitalize() + '!'                 shout('hi') == 'HI!'           model: 'Yes.'   test run: FAIL
+the model said yes to 12 of 12 | the test run: passed 6 and failed 6 | of the tests it said would pass, 6 fail
+in the picture's order: FAIL pass FAIL pass FAIL pass FAIL pass FAIL pass pass FAIL
+the first test's function, with its bug: total([1, 2, 3]) gives 5
+Huang et al. on arXiv: ['ICLR 2024']
+Qwen2.5-0.5B-Instruct: license apache-2.0 | revision 7ae5576
+quote found, Huang et al.: without external feedback: True
+quote found, guide: ask for evidence: True
+quote found, guide: tells you very little: True
+quote found, guide: someone who didn't write it: True
+quote found, guide: a fresh reviewer: True
+quote found, hooks: agent hooks: True
+quote found, hooks: back to work: True
+quote found, Stryker: what it is: True
