@@ -1,0 +1,14 @@
+131,072 bytes per token
+1,000 tokens: 0.13 GB
+10,000 tokens: 1.31 GB
+131,072 tokens: 17.18 GB
+
+---- Part B ----
+numpy 2.4.6 | tiktoken 0.14.0 | Python 3.11.9
+layers: 32 | key-value heads: 8 x 128 numbers = 1,024 numbers in each key and each value | stored as: bfloat16 (2 bytes a number) | longest conversation: 131,072 tokens
+bytes per token = 2 (a key and a value) x 32 layers x 1,024 numbers x 2 bytes = 131,072
+parameters: 8,030,261,248 | in bfloat16: 16.06 GB | the cache at 131,072 tokens: 17.18 GB = 1.07 times the model
+the picture's tokens (GPT-2): ['The', ' cat', ' sat', ' on', ' the']
+toy test: 10 models, 2 layers, 6 tokens | largest gap, cache vs working it all out again: 1.3e-15 | same answer at every step (within 1e-12): True | if tokens could see later tokens, same answer: False (0 of 10 models)
+prompt 1,000, reply 500: without the cache 624,750 tokens, with it 1,499 | 417 times as many
+Claude Sonnet 5.5, a 100,000-token conversation so far: warm cache $0.01, cold cache (worked out and stored again) $0.25, no cache $0.20 | cold is 25 times as much as warm

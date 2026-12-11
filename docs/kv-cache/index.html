@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The KV cache: why AI doesn't redo old work for every new word · Free Public Lessons</title>
+<meta name="description" content="Each new word AI writes is compared with every earlier word. The KV cache saves it from starting over each time.">
+<meta property="og:site_name" content="Free-Public-Lessons">
+<meta property="og:title" content="The KV cache: why AI doesn't redo old work for every new word">
+<meta property="og:description" content="Each new word AI writes is compared with every earlier word. The KV cache saves it from starting over each time.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mike-byrne-ai.github.io/free-public-lessons/kv-cache/">
+<meta property="og:image" content="https://mike-byrne-ai.github.io/free-public-lessons/kv-cache/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The KV cache: why AI doesn't redo old work for every new word">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The KV cache: why AI doesn't redo old work for every new word">
+<meta name="twitter:description" content="Each new word AI writes is compared with every earlier word. The KV cache saves it from starting over each time.">
+<meta name="twitter:image" content="https://mike-byrne-ai.github.io/free-public-lessons/kv-cache/card.png">
+<meta name="twitter:image:alt" content="The KV cache: why AI doesn't redo old work for every new word">
+<!-- Written by media/post.mjs from the lesson's README.md, post.md and checks.md (media/tools/lesson_page.mjs). Don't edit it: it is written again on every run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<div class="topline"><nav class="crumbs"><a href="../">← All lessons</a></nav><div class="badges"><span class="badge kind">lesson</span></div></div>
+<header><div class="badges"><span class="badge">Released 2026-12-10</span></div></header>
+<h1>The KV cache: why AI doesn't redo old work for every new word</h1>
+<p class="summary">Each new word AI writes is compared with every earlier word. The KV cache saves it from starting over each time.</p>
+<figure class="reel"><video controls playsinline preload="none" poster="cover.png" width="1080" height="1920" aria-label="The lesson's Reel: The KV cache: why AI doesn't redo old work for every new word"><source src="reel.mp4" type="video/mp4"></video></figure>
+<h2>The short answer</h2>
+<p>AI writes one token at a time. To pick each next token, the model looks back at every token before it. For that, each token leaves two lists of numbers in every layer of the model, a key and a value.</p>
+<p>They never change, so the model keeps them instead of working them out again for every new token. That store is called the KV cache. The cost is memory: in Llama 3.1 8B, every token in the conversation adds 131,072 bytes to it.</p>
+<h2>The picture</h2>
+<figure><div class="art"><img src="picture.svg" alt="Five tokens, The cat sat on the, written one at a time. The last one, the, is the newest, and it looks back at every token before it. Each token leaves a key, K, and a value, V. They are kept, not worked out again: that store is the KV cache." width="894" height="830"></div></figure>
+<h2>How it works</h2>
+<p>A model is a stack of layers, and each token's list of numbers passes through every one of them. In each layer, the token takes in what it needs from the tokens before it. For that, it makes three new lists from its own: a query, for what it is looking for; a key, for what it offers; and a value, for what it passes on. The newest token's query is compared with every token's key, and the better the match, the more of that token's value it takes in (Vaswani et al., section 3.2).</p>
+<p>A token may only look at itself and the tokens before it (Vaswani et al., section 3.2.3). So nothing written later can change an earlier token's key and value, in any layer. That is what makes them safe to keep. check.py tests this on ten tiny two-layer models: with the cache, the answer matches working everything out again, at every step. It stops matching if tokens may also look at later tokens.</p>
+<p>A query is only needed once, at its own step, so it isn't kept. Without the cache, every new token would push the whole conversation through the model again. For a 1,000-token prompt and a 500-token reply, that is 624,750 tokens through the model, counting repeats, instead of 1,499.</p>
+<p>The cost is memory, and the cache grows with every token. In Llama 3.1 8B, each token adds 131,072 bytes: a key and a value in each of its 32 layers, 1,024 numbers each, at 2 bytes a number. The longest conversation it takes is 131,072 tokens. In Llama 3.1 8B, one conversation's cache can reach about 17 GB, more than the model itself. The model's 8 billion learned numbers take about 16 GB.</p>
+<p>Between your messages, an AI provider can keep the KV cache of the conversation so far, so your next message doesn't work it out again. Anthropic calls this prompt caching, and its docs say the cache holds KV cache representations. On Anthropic's API, the kept cache lasts 5 minutes by default, and each use starts the 5 minutes again. Left unused longer, it can go cold: the next message works out the whole conversation again and stores it again, at a higher price. On Claude Sonnet 5.5, a cold cache costs 25 times as much as a warm one. For a 100,000-token conversation, that is $0.25 instead of $0.01. Reading a warm cache costs $0.10 a million tokens; working the conversation out again and storing it costs $2.50, more than the $2 of sending it with no cache at all.</p>
+<h2>Try it</h2>
+<p>Paste this into Python 3. It needs nothing else installed, but it needs the internet: it reads Llama 3.1 8B's config.json from a public copy on Hugging Face.</p>
+<pre><code class="language-python"># How much memory Llama 3.1 8B's KV cache takes, worked out from the model's own config.json.
+import json, urllib.request
+URL = &quot;https://huggingface.co/unsloth/Meta-Llama-3.1-8B/resolve/main/config.json&quot;
+c = json.load(urllib.request.urlopen(URL))
+head = c.get(&quot;head_dim&quot;) or c[&quot;hidden_size&quot;] // c[&quot;num_attention_heads&quot;]
+per_token = 2 * c[&quot;num_hidden_layers&quot;] * c[&quot;num_key_value_heads&quot;] * head * 2   # a key and a value, 2 bytes a number
+print(f&quot;{per_token:,} bytes per token&quot;)
+for tokens in [1_000, 10_000, c[&quot;max_position_embeddings&quot;]]:
+    print(f&quot;{tokens:,} tokens: {tokens * per_token / 1e9:.2f} GB&quot;)</code></pre>
+<p>What you should see:</p>
+<pre><code>131,072 bytes per token
+1,000 tokens: 0.13 GB
+10,000 tokens: 1.31 GB
+131,072 tokens: 17.18 GB</code></pre>
+<p>The cache grows by the same amount with every token, and the last line is the longest conversation the model takes. To check another model built like Llama, change the address to its config.json.</p>
+<section class="box" aria-labelledby="simplified-on-purpose"><h2 id="simplified-on-purpose">Simplified on purpose</h2>
+<ul class="stones"><li><span class="said">“Does AI redo old work for every new word?”</span> <span class="where">(the post)</span><br>In the hook I said 'word'. AI really writes tokens, a word or a piece of one, and the Reel switches to 'token' right after.</li><li><span class="said">“Left unused, the cache goes cold.”</span> <span class="where">(the post)</span><br>I said 'the cache goes cold'. It goes cold after 5 minutes with no use, and the lesson gives that number.</li><li><span class="said">“K is a token's key, V its value. The model keeps them.”</span> <span class="where">(the post)</span><br>I said 'K is a token's key'. K really holds every token's key, one row for each token.</li><li><span class="said">“The KV cache: why AI doesn't redo old work for every new word”</span><br>In the title I said 'word'. AI really writes tokens, a word or a piece of one, and the lesson says 'token' from the short answer on.</li><li><span class="said">“Each new word AI writes is compared with every earlier word.”</span><br>I said each new word is 'compared' with every earlier word. Really it's tokens, and the comparing is the new token's query matched against each earlier token's key. How it works shows that.</li><li><span class="said">“Tokens see only earlier tokens: section 3.2.3.”</span> <span class="where">(Sources and checks)</span><br>In the sources I wrote 'only earlier tokens'. A token also looks at itself, as the lesson says above. What matters is that it never looks at later ones.</li></ul></section>
+<h2>Sources and checks</h2>
+<ul><li>Vaswani et al. (2017), <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>. Queries, keys and values: section 3.2. Tokens see only earlier tokens: section 3.2.3.</li><li>Pope et al. (2022), <a href="https://arxiv.org/abs/2211.05102">Efficiently Scaling Transformer Inference</a>. The keys and values of each layer, kept in memory while the model writes, called the KV cache: section 1.</li><li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a> (Claude docs): the 5-minute lifetime, refreshed by each use; &quot;KV cache representations&quot; held in memory for that time. <a href="https://platform.claude.com/docs/en/about-claude/pricing">Pricing</a>: Claude Sonnet 5.5's prices a million tokens, $2 for input, $2.50 for a 5-minute cache write and $0.10 for a cache hit (read on 2026-12-10).</li><li>Meta, Llama 3.1 8B: its config.json (num_hidden_layers, num_key_value_heads, head_dim, torch_dtype, max_position_embeddings), read from a <a href="https://huggingface.co/unsloth/Meta-Llama-3.1-8B">public copy</a>, since Meta's own copy needs a login.</li></ul>
+<p>Computed by check.py: the 131,072 bytes per token and its parts (32 layers, 1,024 numbers, 2 bytes), the four lines of Try it, the 17 GB of the longest cache, the model's 8 billion numbers and their 16 GB, the toy test on ten tiny models, the 624,750 and 1,499 tokens, the picture's five tokens (GPT-2's tokenizer splits &quot;The cat sat on the&quot; that way), and the warm and cold cache prices: $0.01, $0.25 and 25 times as much, from Claude Sonnet 5.5's prices.</p>
+<p><strong>How this was checked</strong> (2026-12-10): check.py ran numpy 2.4.6 and tiktoken 0.14.0 on Python 3.11.9, reading Llama 3.1 8B's config.json on Hugging Face that day.</p>
+<h2>License</h2>
+<p>Words, picture, Reel and music: CC0 1.0. Code: MIT-0. Copy, change and share anywhere, with no credit needed.</p>
+<footer class="foot"><a href="../">All lessons</a> · <a href="https://github.com/Mike-Byrne-AI/free-public-lessons/tree/main/lessons/kv-cache">This lesson's files on GitHub</a></footer>
+</main>
+</body>
+</html>
