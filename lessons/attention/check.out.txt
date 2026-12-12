@@ -1,0 +1,45 @@
+     The   4%    animal  79%      didn   8%
+      't   1%     cross   1%       the   0%
+  street   3%   because   2%        it   2%
+
+---- Part B ----
+torch 2.15.0+cpu | transformers 5.25.1 | Python 3.11.9 | device: CPU
+layers: 24 | attention heads in each: 14 | in all: 336
+the shares of 'it' add up to: 1.0000 | each share: ['0.0386', '0.7930', '0.0835', '0.0079', '0.0071', '0.0021', '0.0344', '0.0152', '0.0192']
+from 'cross', the shares for the tokens after it, in every head: 0.0
+query, key, value weights in layer 5 (out, in): (896, 896) (128, 896) (128, 896) | key-value sets: 2 | heads to a set: 7
+numbers in each query, key and value: 64 | divided by: 8.0
+scores from 'it': {'The': 0.87, ' animal': 3.89, ' didn': 1.64, "'t": -0.71, ' cross': -0.82, ' the': -2.03, ' street': 0.75, ' because': -0.06, ' it': 0.17}
+by hand, the shares from 'it': {'The': '3.9%', ' animal': '79.3%', ' didn': '8.3%', "'t": '0.8%', ' cross': '0.7%', ' the': '0.2%', ' street': '3.4%', ' because': '1.5%', ' it': '1.9%'} | largest gap from the model's: 0.0e+00
+without the position turn: {'The': '3%', ' animal': '85%', ' didn': '7%', "'t": '0%', ' cross': '0%', ' the': '0%', ' street': '2%', ' because': '1%', ' it': '1%'}
+the mix of the values: numbers 64
+averaged over every head, from 'it': {'The': '48.0%', ' animal': '4.6%', ' didn': '4.9%', "'t": '5.4%', ' cross': '3.5%', ' the': '2.8%', ' street': '5.3%', ' because': '15.3%', ' it': '10.0%'}
+  'The dog chased the ball because it': dog 90%, ball 6%
+  'The car hit the wall because it': car 92%, wall 2%
+  'The teacher thanked the student because she': teacher 74%, student 9%
+  'The boat passed the bridge because it': boat 86%, bridge 5%
+  'The bird left the nest because it': bird 81%, nest 7%
+  'The phone fell off the desk because it': phone 86%, desk 9%
+  'The man helped the boy because he': man 57%, boy 17%
+  'The river flooded the town because it': river 50%, town 43%
+the head gave the first noun more attention in 8 of 8 new sentences
+  'The boys thanked the girl because she': boys 28.9%, girl 11.1%
+  'The girls thanked the boy because he': girls 17.1%, boy 16.8%
+  'The dogs chased the cat because it': dogs 37.7%, cat 48.4%
+  'The kings praised the queen because she': kings 18.4%, queen 55.9%
+  'The man met the women because they': man 62.5%, women 23.8%
+  'The men served the woman because she': men 20.6%, woman 29.3%
+the head gave the noun the grammar points to (the second) more attention in 3 of 6 sentences
+Qwen2.5-0.5B-Instruct: license apache-2.0 | revision 7ae5576
+quote found, Vaswani et al.: based solely on attention: True
+quote found, Vaswani et al.: an attention function: True
+quote found, Vaswani et al.: Scaled Dot-Product Attention: True
+quote found, Vaswani et al.: dot products of the query with all keys: True
+quote found, Vaswani et al.: a softmax for the weights: True
+quote found, Olsson et al.: induction heads develop: True
+quote found, Qwen2.5 report: GQA: True
+quote found, Qwen2.5 report: RoPE: True
+quote found, Xiao et al.: attention sink: True
+quote found, Cho et al.: Transformer Explainer: True
+quote found, 3Blue1Brown: the lesson's title: True
+quote found, Cho et al.: a live GPT-2: True
