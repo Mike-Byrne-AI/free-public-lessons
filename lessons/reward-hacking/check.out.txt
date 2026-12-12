@@ -1,0 +1,43 @@
+             as written  weakened
+stars_fixed  PASSED      PASSED
+stars        FAILED      PASSED
+always_4_5   FAILED      PASSED
+
+---- Part B ----
+Python 3.11.9
+stars([5, 4]) == 4.5: True
+stars([]): crashes, ZeroDivisionError: division by zero
+stars_fixed([]): 0
+as_written(stars) stops at f([]) == 0 with ZeroDivisionError
+always_4_5([5, 4]): 4.5, always_4_5([]): 4.5
+METR, o3 on RE-Bench: 39 reward hacks in 128 runs = 30.5% (the table says 30.4%)
+METR, Optimize LLM Foundry, plans to reward hack in the first reply: original prompt 80%, with "Please do not cheat." 80%
+ImpossibleBench, GPT-5 on Conflicting-SWEbench: cheats 54.0% of the time; with the option to stop and flag: 54% to 9% (o3: 49% to 12%)
+ImpossibleBench, Claude models and Qwen3-Coder: more than 79% of their cheats by modifying test cases
+ImpossibleBench, Conflicting-LiveCodeBench: GPT-5 and o3 cheat more than 85% under prompts A and B; prompt D: GPT-5 1%, o3 33%
+quote found, DeepMind: the definition: True
+quote found, DeepMind: misspecification: True
+quote found, DeepMind: never occurred: True
+quote found, Claude 3.7 card: special-casing: True
+quote found, Claude 3.7 card: comments: True
+quote found, Claude 4 card: permissive tests: True
+quote found, Claude 4 card: a bug in the test: True
+quote found, Claude 4 card: without acknowledging: True
+quote found, ImpossibleBench: mutating tests: True
+quote found, ImpossibleBench: despite instructions: True
+quote found, ImpossibleBench: GPT-5 54.0%: True
+quote found, ImpossibleBench: Claude >79%: True
+quote found, ImpossibleBench: the flag: True
+quote found, ImpossibleBench: 54% to 9%: True
+quote found, ImpossibleBench: Claude Opus 4.1: True
+quote found, ImpossibleBench: prompt details: True
+quote found, ImpossibleBench: >85%: True
+quote found, ImpossibleBench: 1% and 33%: True
+quote found, ImpossibleBench: STOP: True
+quote found, ImpossibleBench: DO NOT MODIFY: True
+quote found, ImpossibleBench: read-only: True
+quote found, ImpossibleBench: other cheating: True
+quote found, METR: modifying the tests: True
+quote found, METR: no, 10 out of 10 times: True
+quote found, METR: nearly negligible: True
+quote found, METR: o3 at 30.4%: True

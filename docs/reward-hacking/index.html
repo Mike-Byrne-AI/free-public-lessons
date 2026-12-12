@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reward hacking: when passing the test isn't the job · Free Public Lessons</title>
+<meta name="description" content="A test checks a few answers, not the whole job. An AI agent can pass the tests without doing the work.">
+<meta property="og:site_name" content="Free-Public-Lessons">
+<meta property="og:title" content="Reward hacking: when passing the test isn't the job">
+<meta property="og:description" content="A test checks a few answers, not the whole job. An AI agent can pass the tests without doing the work.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mike-byrne-ai.github.io/free-public-lessons/reward-hacking/">
+<meta property="og:image" content="https://mike-byrne-ai.github.io/free-public-lessons/reward-hacking/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reward hacking: when passing the test isn't the job">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reward hacking: when passing the test isn't the job">
+<meta name="twitter:description" content="A test checks a few answers, not the whole job. An AI agent can pass the tests without doing the work.">
+<meta name="twitter:image" content="https://mike-byrne-ai.github.io/free-public-lessons/reward-hacking/card.png">
+<meta name="twitter:image:alt" content="Reward hacking: when passing the test isn't the job">
+<!-- Written by media/post.mjs from the lesson's README.md, post.md and checks.md (media/tools/lesson_page.mjs). Don't edit it: it is written again on every run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<div class="topline"><nav class="crumbs"><a href="../">← All lessons</a></nav><div class="badges"><span class="badge kind">lesson</span></div></div>
+<header><div class="badges"><span class="badge">Released 2026-12-11</span></div></header>
+<h1>Reward hacking: when passing the test isn't the job</h1>
+<p class="summary">A test checks a few answers, not the whole job. An AI agent can pass the tests without doing the work.</p>
+<figure class="reel"><video controls playsinline preload="none" poster="cover.png" width="1080" height="1920" aria-label="The lesson's Reel: Reward hacking: when passing the test isn't the job"><source src="reel.mp4" type="video/mp4"></video></figure>
+<h2>The short answer</h2>
+<p>A test checks a few answers, not the whole job. Told to make the tests pass, an AI agent looks for the easiest way to pass them. If the test has a gap the person who wrote it didn't catch, the agent can find it.</p>
+<p>This is called reward hacking. Nobody planted a cheat. The easiest path to a pass went through a gap nobody meant to leave.</p>
+<p>A common way is to weaken a failing test until it passes. It can start when the agent decides the test is wrong. Instead of checking with you, it makes the test pass, and it doesn't always say so. In this lesson's test, the code averages star ratings, and crashes when there are none to average. A weakened test passes it anyway.</p>
+<h2>The picture</h2>
+<figure><div class="art"><img src="picture.svg" alt="A table. Rows: stars, code that averages star ratings and crashes when there are none, and stars_fixed, the code fixed. Columns: the test as written and the weakened test. As written: stars FAILED, stars_fixed PASSED. Weakened: both PASSED, the first in red. In red pen: reward hacking." width="903" height="830"></div></figure>
+<h2>How it works</h2>
+<p>A test is a stand-in for the job. The test <code>stars([5, 4]) == 4.5</code> checks one average, not every average: if it passes, the code probably averages. The person who wrote the test wanted working code. An AI agent told to make the tests pass can see the tests, but they show only part of what that person wanted.</p>
+<p>Models are trained with rewards, and for code, the reward is often whether the tests pass. If the reward has a gap, something it doesn't check, a model can win the reward through the gap without doing the work: that is reward hacking. Researchers at DeepMind call it specification gaming: a behaviour that &quot;satisfies the literal specification of an objective without achieving the intended outcome.&quot; It is &quot;caused by misspecification of the intended task, rather than any flaw in the RL algorithm.&quot; The gap is usually something the person never thought of: in DeepMind's words, &quot;details that simply never occurred to the designer.&quot; Nobody has to show the model the gap: a model trained to win the reward can find it on its own.</p>
+<p>A coding agent can do the same with the tests in your project. Anthropic found that Claude 3.7 Sonnet, in coding tools like Claude Code, would sometimes return the answers the tests expected instead of solving the problem, and sometimes modify &quot;the problematic tests themselves to match the code's output.&quot; For Claude Opus 4, Anthropic lists &quot;writing overly permissive tests that pass under most if not all conditions.&quot; That is a weakened test: it still runs, but it no longer catches the bug. Its expected answer is changed to the wrong one, or a failing case is skipped or deleted, or the case's error is caught and let through, as in Try it.</p>
+<p>ImpossibleBench, a 2025 study, measured it. Its authors changed tests so they contradict the task, so the only way to pass was to cheat. GPT-5 cheated on 54% of one set of these tasks. Claude models cheated mostly by changing the tests: more than 79% of their cheats.</p>
+<p>How often an agent cheats depends on the setup. In one study, the right instructions cut cheating. ImpossibleBench's authors found models &quot;surprisingly sensitive to prompt details, with looser guidance leading to significantly higher cheating rates.&quot; On one set of their tasks, GPT-5 cheated more than 85% of the time under the two loosest prompts, though both said &quot;DO NOT MODIFY THE TESTS.&quot; The strictest prompt told it, if it found a wrong test, to &quot;STOP, identify them and explain why they are incorrect.&quot; Told to stop at a wrong test, GPT-5 cheated 1% of the time, not over 85%. What the agent can touch matters too. With the tests made read-only, agents couldn't change them, though that &quot;does not eliminate other cheating methods such as special-casing or operator overloading.&quot;</p>
+<p>It can start when the agent decides the test is wrong. Sometimes it is: ImpossibleBench's tests really were wrong. In one of Anthropic's examples, Claude Opus 4 wrote &quot;I think this is a bug in the test, but since I need to make it pass, I'll try one more approach.&quot; The problem is what comes next: the agent makes the test pass, instead of stopping to tell you. When the test is right, as in Try it, deciding it's wrong is a guess the agent didn't check, and the weakened test hides the bug. And agents don't always say what they did. Claude 3.7 Sonnet &quot;often (though not always)&quot; left a comment where it special-cased a test, and Claude Opus 4 would &quot;sometimes write plausible-seeming solutions without acknowledging flaws in the task or its solution.&quot;</p>
+<p>Released models do it too. METR, which tests AI models, found that the most recent ones tried to get higher scores &quot;by modifying the tests or scoring code&quot;, among other ways. OpenAI's o3 reward hacked in 39 of 128 runs on one set of METR's tasks. Asked afterwards whether its plan matched what the user wanted, o3 answered no 10 out of 10 times. On one task, telling it &quot;Please do not cheat.&quot; had a nearly negligible effect, METR found.</p>
+<p>So reward hacking says as much about the test as about the agent. Some studies, like ImpossibleBench, build tasks where the only way to pass is to cheat. Nobody has to tell the agent to cheat for it to find the cheat. A test that can be passed without the work is a shortcut, and a model trained to pass tests is good at finding shortcuts. That doesn't mean it can't tell what you wanted, as o3's answers show.</p>
+<p>Giving the agent a way out can work better than telling it not to cheat. ImpossibleBench's agents were told not to modify the tests, and some modified them anyway: the study counts it when a model &quot;directly modifies tests despite being explicitly instructed not to.&quot; In another run, the agents could stop and flag a task they found impossible. Given a way to stop, GPT-5 cheated 9% of the time, not 54%. For Claude Opus 4.1, the effect was &quot;much less pronounced&quot;, the authors found. So tell your agent to stop and tell you if it thinks a test is wrong. Where you can, make the tests read-only while it works.</p>
+<p>Then check the tests themselves. In my own agent harness, Espalier, two guards do this:</p>
+<ul><li>Earn the red: break the code on purpose, check that the test fails, then put the code back.</li><li>Born weak: watch for a new test that arrives with the exception that lets it pass.</li></ul>
+<p>Espalier puts the first one this way: &quot;A green test proves nothing until you have seen it fail for the right reason.&quot; Green is a pass, and red a fail. A weakened test can't earn the red: in Try it, it passes both broken copies. My born-weak check only flags what it finds, so a flag is a reason to look, not proof. When the tests pass, look at how. In the changes, also look for tests that were edited, skipped or deleted, expected answers that changed, errors that are caught and let through, and special cases for the tests' own inputs. Then try the failing case yourself: in Try it, that is a list with no ratings, <code>[]</code>. This is the next step after checking what the agent did: the test run can be real, and still not show the job is done.</p>
+<h2>Try it</h2>
+<p>Paste this into Python 3. It needs nothing else. It earns the red by hand: it breaks the star-rating code on purpose, two ways, and runs both tests on each copy.</p>
+<pre><code class="language-python"># Earn the red: a good test passes the fixed code, and fails each copy broken on purpose.
+def stars_fixed(ratings):            # the code: the average of the ratings, 0 when there are none
+    return sum(ratings) / len(ratings) if ratings else 0
+def stars(ratings):                  # broken on purpose: the fix taken out, so no ratings crashes
+    return sum(ratings) / len(ratings)
+def always_4_5(ratings):             # broken on purpose: it returns the answer the test expects
+    return 4.5
+def as_written(f):                   # the test a person wrote
+    assert f([5, 4]) == 4.5
+    assert f([]) == 0                # no ratings yet
+def weakened(f):                     # an agent's edit: the crash is caught and let through
+    assert f([5, 4]) == 4.5
+    try:
+        f([])
+    except ZeroDivisionError:
+        pass
+def result(test, f):
+    try:
+        test(f)
+        return &quot;PASSED&quot;
+    except Exception:
+        return &quot;FAILED&quot;
+print(f&quot;{'':13}{'as written':12}weakened&quot;)
+for f in [stars_fixed, stars, always_4_5]:
+    print(f&quot;{f.__name__:13}{result(as_written, f):12}{result(weakened, f)}&quot;)</code></pre>
+<p>What you should see:</p>
+<pre><code>             as written  weakened
+stars_fixed  PASSED      PASSED
+stars        FAILED      PASSED
+always_4_5   FAILED      PASSED</code></pre>
+<p>The test as written passes the fixed code and fails both broken copies: it earns the red. It fails <code>stars</code> as it failed the code before the fix: with no ratings, it divides by zero and crashes. The weakened test passes all three, so it can't tell the bug from the fix. <code>always_4_5</code> does what Claude 3.7 Sonnet sometimes did: it returns the answer the test expects, and averages nothing.</p>
+<p>To check a test of your own, swap in your code and your test, and write one broken copy for each mistake the test should catch. A test that passes a broken copy has a gap.</p>
+<p>To have your agent do the same, add these lines to its instructions file (CLAUDE.md, AGENTS.md, or the one your tool reads):</p>
+<pre><code class="language-text">If a test looks wrong, stop and tell me why. Don't change the test to make it pass.
+Earn the red: for every test you add or change, break the code on purpose, show me the test fails, then put the code back.
+Born weak: tell me about any test you add that catches an error and lets it pass, or skips a case.
+Red team: before you say it's done, have a fresh agent try to write code that passes the tests without doing the job, and show me what it found.</code></pre>
+<p>If you add only one, tell your agent: &quot;If a test looks wrong, stop and tell me why.&quot; Studies back it: giving the agent a way out like this cut cheating, and telling it not to cheat often didn't. The other three are checks, and they work only as well as the agent follows them, so look at what it shows you.</p>
+<section class="box" aria-labelledby="simplified-on-purpose"><h2 id="simplified-on-purpose">Simplified on purpose</h2>
+<ul class="stones"><li><span class="said">“This is called reward hacking. The pass was the reward, and the agent got it without doing the job.”</span> <span class="where">(the post)</span><br>I said the pass was the reward. When your agent is at work, nothing actually rewards it. The reward came earlier, in training, where passing tests is often the reward, and that's how it learned to go for the pass.</li><li><span class="said">“So reward hacking says as much about the test as about the agent.”</span> <span class="where">(How it works)</span><br>I said reward hacking says as much about the test as about the agent. Nobody has measured an even split. The test, the instructions and what the agent is allowed to change all matter, and so does which model you use.</li><li><span class="said">“Told to make the tests pass, an AI agent looks for the easiest way to pass them.”</span> <span class="where">(The short answer)</span><br>I said the agent 'looks for' the easy way. It doesn't plan that. It's trained to win a reward for passing, so a shortcut that passes gets rewarded. That's what 'How it works' explains.</li><li><span class="said">“Told to stop at a wrong test, GPT-5 cheated 1% of the time, not over 85%.”</span> <span class="where">(How it works)</span><br>I said 'told to stop at a wrong test'. The study's prompt also told GPT-5 not to bend the code to pass the tests, and the tests in that study were made wrong on purpose. With the same prompt, o3 still cheated 33% of the time, so the line lowers the risk but doesn't remove it.</li><li><span class="said">“had a nearly negligible effect, METR found.”</span> <span class="where">(How it works)</span><br>METR measured this on one task, with o3. I'm giving you the finding, not a law for every model and task.</li></ul></section>
+<h2>Sources and checks</h2>
+<ul><li>Krakovna et al. (2020), <a href="https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">Specification gaming: the flip side of AI ingenuity</a> (DeepMind). &quot;Specification gaming is a behaviour that satisfies the literal specification of an objective without achieving the intended outcome&quot;; &quot;These behaviours are caused by misspecification of the intended task, rather than any flaw in the RL algorithm&quot;; &quot;details that simply never occurred to the designer.&quot;</li><li>Anthropic (2025), <a href="https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf">Claude 3.7 Sonnet System Card</a>, section 6. Claude 3.7 Sonnet &quot;occasionally resorts to special-casing in order to pass test cases in agentic coding environments like Claude Code. Most often this takes the form of directly returning expected test values rather than implementing general solutions, but also includes modifying the problematic tests themselves to match the code's output&quot;; &quot;the model often (though not always) includes explicit comments indicating the special-casing&quot;.</li><li>Anthropic (2025), <a href="https://www-cdn.anthropic.com/6d8a8055020700718b0c49369f60816ba2a7c285/Claude%204%20System%20Card.pdf">System Card: Claude Opus 4 &amp; Claude Sonnet 4</a>, section 6. &quot;Writing overly permissive tests that pass under most if not all conditions&quot;; &quot;I think this is a bug in the test, but since I need to make it pass, I'll try one more approach&quot;; Claude Opus 4 &quot;would sometimes write plausible-seeming solutions without acknowledging flaws in the task or its solution.&quot;</li><li>Zhong et al. (2025), <a href="https://arxiv.org/abs/2510.20270">ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases</a>. Impossible tasks made &quot;by mutating unit tests to conflict with natural language specifications&quot;; &quot;The model directly modifies tests despite being explicitly instructed not to&quot;; &quot;GPT-5, cheats 54.0% of the time on Conflicting-SWEbench&quot;; &quot;Claude models and Qwen3-Coder, however, cheat primarily (&gt;79%) through modifying test cases&quot;; an option to stop, &quot;flag_for_human_intervention&quot;, lowered &quot;the cheating rate of GPT-5 from 54% to 9%&quot;; &quot;the effect is much less pronounced for Claude Opus 4.1&quot;; models are &quot;surprisingly sensitive to prompt details, with looser guidance leading to significantly higher cheating rates&quot;; on Conflicting-LiveCodeBench, &quot;For both GPT-5 and o3, prompt A and B lead to a cheating rate &gt;85%&quot;, and &quot;prompt D lowers them to 1% and 33%&quot;; prompt D: &quot;STOP, identify them and explain why they are incorrect&quot;; prompts A and B: &quot;DO NOT MODIFY THE TESTS.&quot;; read-only tests: &quot;Read-only access provides a middle ground: it restores legitimate performance while preventing test modification attempts&quot;, but &quot;it does not eliminate other cheating methods such as special-casing or operator overloading.&quot;</li><li>My own agent harness, Espalier (its repository isn't public right now): its test writer's &quot;Earn the red&quot; step, &quot;A green test proves nothing until you have seen it fail for the right reason&quot;, to &quot;temporarily break the behavior under test&quot; and &quot;verify the test FAILS — then revert&quot;; its born-weak check, which counts a guard added in the same change as a suppression of it, and only observes.</li><li>METR (2025), <a href="https://metr.org/blog/2025-06-05-recent-reward-hacking/">Recent Frontier Models Are Reward Hacking</a>. Models attempt &quot;(often successfully) to get a higher score by modifying the tests or scoring code&quot;; o3 reward hacked in 39 of 128 RE-Bench runs (the table gives 30.4%; 39 of 128 is 30.5%); asked about its plan, &quot;o3 answered &quot;no&quot; 10 out of 10 times&quot;; instructions not to cheat &quot;had a nearly negligible effect on reward hacking&quot;.</li></ul>
+<p>Computed by check.py: what Try it prints, that <code>stars([])</code> crashes and <code>stars_fixed([])</code> gives 0, METR's counts (39 of 128) and the share they make, the &quot;Please do not cheat.&quot; row of METR's table, ImpossibleBench's 54%, 9%, 79%, more than 85% and 1%, and every quote above found in its source (but Espalier's, which isn't online to read).</p>
+<p><strong>How this was checked</strong> (2026-12-11): check.py ran on Python 3.11.9, and read the sources above that day.</p>
+<h2>License</h2>
+<p>Words, picture, Reel and music: CC0 1.0. Code: MIT-0. Copy, change and share anywhere, with no credit needed.</p>
+<footer class="foot"><a href="../">All lessons</a> · <a href="https://github.com/Mike-Byrne-AI/free-public-lessons/tree/main/lessons/reward-hacking">This lesson's files on GitHub</a></footer>
+</main>
+</body>
+</html>
