@@ -1,0 +1,18 @@
+start     sun 10%  sea 10%  sky 10%  hot 10%
+one nudge sun 23%  sea  9%  sky  9%  hot  9%
+100 steps sun 49%  sea 24%  sky 24%  hot  0%
+
+---- Part B ----
+Python 3.11.9
+words in the text: 20 | different words: 10 ['.', 'blue', 'cold', 'hot', 'is', 'sea', 'sky', 'sun', 'the', 'up'] | numbers in the model: 100
+after 'the' in the text: {'sea': 1, 'sky': 1, 'sun': 2} of 4
+start, after 'the': every word 10.0% | the loss (surprise at 'sun'): ln 10 = 2.30
+one nudge: score of 'sun' +0.90 | every other word's -0.10 | chances: sun 23.2% | each other word 8.5% | loss now 1.46
+slope of the loss: 'sun' -0.900 | any other word +0.100 (the nudge is minus these: +0.9 and -0.1)
+after 100 steps, after 'the': {'sea': '24.3%', 'sky': '24.3%', 'sun': '49.3%'} | each other word 0.32%
+after 1000 steps, after 'the': {'sea': '24.9%', 'sky': '24.9%', 'sun': '49.9%'} | each other word 0.03%
+quote found, Qwen2.5 report: 18 trillion tokens: True
+quote found, Qwen2.5 report: after pre-training: True
+quote found, Llama 3 paper: next-token prediction: True
+quote found, Llama 3 paper: which data is removed: True
+quote found, Qwen2.5-0.5B-Instruct model card: 0.49B: True
