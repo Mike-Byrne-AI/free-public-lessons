@@ -1,0 +1,39 @@
+4 files copied from lesson-template
+  to fill: README.md line 1
+  to fill: README.md line 3
+  to fill: post.md line 2
+---- Part B ----
+Python 3.11.9
+the example template's files: CLAUDE.md, README.md, check.py, post.md
+quote found, OpenAI: steer: True
+quote found, my note, 2026-11-04: the harness itself: True
+quote found, my note, a minute before: harness tooling: True
+quote found, the two notes a minute apart: True
+quote found, the notes' date: True
+quote found, the useful tools left in scratch: True
+quote found, the same helpers rewritten, 154 copies of one: True
+quote found, a round: my words first: True
+quote found, a round: build, try to break it, fix, recheck: True
+quote found, a round: the blind reader: True
+quote found, a round is a short file; the tool lists every call: True
+quote found, the tool lists every agent call first: True
+quote found, each round's workflow written by hand before: True
+quote found, a new site from a starter: True
+found, fact check: fresh checkers, three labels: True
+found, fact check: another agent tries to refute: True
+found, fact check: the record beside the lesson: True
+found, ready only when nothing is open: True
+found, a new lesson from templates: True
+the last lesson's lines checked out or kept: 143
+lesson 1: first draft 2026-10-12 released 2026-10-26 days: 14
+lesson 14: released 2026-12-12
+lessons 7 to 13 started from the template: 7 in 47 minutes, on 2026-12-07
+lesson 14 started: 2026-12-12
+video notes: 147
+video pictures generated: 3022
+video workflow runs archived: 145 over 5 hours: 62 longest hours: 16.0
+index entries: 7277 projects: 40
+index entry kinds: {'doc': 2338, 'tool': 1139, 'finding': 971, 'task_pack': 799, 'memory': 705, 'sharp_edge': 360, 'decision': 304, 'failure_mode': 265, 'report': 141, 'goldprint': 119, 'blueprint': 108, 'principle': 28}
+index relation kinds include confirms, refutes, supersedes: True
+quote found, the SQL workspace's use: True
+questions asked: 168 from project folders: 18

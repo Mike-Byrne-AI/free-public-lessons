@@ -1,0 +1,26 @@
+Instructions    1     Hooks           1
+Skills          2     Code tools      1
+Agents          1     Handoff/memory  -
+5 of 6 parts
+---- Part B ----
+Python 3.11.9
+the example project's files: .claude/agents/reviewer.md, .claude/settings.json, .claude/skills/fix-tests/SKILL.md, .claude/skills/release-notes/SKILL.md, CLAUDE.md, app.py, ruff.toml
+Hashimoto 2026-02-05 to OpenAI 2026-02-11: 6 days
+quote found, Hashimoto: the name: True
+quote found, Hashimoto: the idea: True
+quote found, Hashimoto: the date: True
+quote found, OpenAI: the title: True
+quote found, OpenAI: steer: True
+quote found, OpenAI: table of contents: True
+quote found, OpenAI: linters: True
+quote found, Anthropic: no memory: True
+quote found, Anthropic: git history: True
+quote found, Hooks: adds context: True
+quote found, Hooks guide: deterministic: True
+quote found, Skills: when relevant: True
+quote found, Subagents: own context: True
+quote found, Mine: the hook: True
+quote found, Mine: documents: True
+quote found, Mine: tooling: True
+quote found, Espalier page: the ledger: True
+quote found, Espalier page: counts: True
