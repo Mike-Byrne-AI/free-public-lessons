@@ -1,0 +1,31 @@
+file                    days
+CLAUDE.md                  3
+HANDOFF.md                 1
+memory/MEMORY.md          12
+memory/build-steps.md     64  <- still true?
+4 files, 1 not changed in 30 days
+---- Part B ----
+Python 3.11.9
+Try it run on a ~/.claude/projects folder lists 3 of its 3 memory files
+quote found: Each Claude Code session begins with a fresh context window. -> True
+quote found: Claude treats CLAUDE.md files and auto memory as context. Th -> True
+quote found: one line per memory, loaded at session start -> True
+quote found: the first 200 lines or 25KB of MEMORY.md -> True
+quote found: merge or drop stale entries -> True
+quote found: to remove outdated or conflicting instructions -> True
+quote found: The <project> path is derived from the git repository -> True
+quote found: autoMemoryDirectory -> True
+quote found: a software project staffed by engineers working in shifts -> True
+quote found: each new engineer arrives with no memory of what happened on -> True
+quote found: Read the git logs and progress files to get up to speed on w -> True
+quote found: All of these "AI tools" are documents with specific formatti -> True
+lesson folders: 16 with README.md, post.md and check.py: 16
+POSTING.md steps each week: 13 first: Start the lesson last: Numbers, 48 hours later
+the release scan has its list of private names: True
+memory notes: 595 in 61 project folders; kinds: {'project': 328, 'feedback': 182, 'reference': 55, 'user': 30}
+Espalier: recall pushes: a hook adds a note when its trigger matches, on session start, a prompt, a tool call or a failed one -> True
+Espalier: recall only adds context and never blocks -> True
+Espalier: recall pulls: /recall returns up to four candidates from two rankers, and the agent picks -> True
+Espalier: a seat is one Claude Code session in its own copy of the project -> True
+Espalier: the dispatcher seat hands out the jobs -> True
+Espalier: the seats leave messages in git, and a new session reads the headlines when it starts -> True
