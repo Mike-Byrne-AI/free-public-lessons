@@ -13,8 +13,8 @@ transformers.logging.set_verbosity_error()   # the model's loading messages go t
 # Count what a small AI model reads when you ask its name, then change the part you never see.
 import textwrap
 from transformers import AutoModelForCausalLM, AutoTokenizer
-tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
-model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae5576")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae5576")
 def ask(chat):
     a = tok.apply_chat_template(chat, add_generation_prompt=True, return_dict=True, return_tensors="pt")
     n = a["input_ids"].shape[1]

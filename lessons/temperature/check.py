@@ -9,8 +9,8 @@
 # GPT-2's top three next tokens after a prompt, and their chances at three temperatures.
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-tok = AutoTokenizer.from_pretrained("openai-community/gpt2")
-model = AutoModelForCausalLM.from_pretrained("openai-community/gpt2")
+tok = AutoTokenizer.from_pretrained("openai-community/gpt2", revision="607a30d")
+model = AutoModelForCausalLM.from_pretrained("openai-community/gpt2", revision="607a30d")
 scores = model(**tok("The cat sat on the", return_tensors="pt")).logits[0, -1]
 for t in [0.5, 1, 2]:
     chances = torch.softmax(scores / t, dim=0)

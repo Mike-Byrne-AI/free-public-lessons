@@ -47,7 +47,7 @@
 <p>Paste this into Python 3. It needs nothing else installed, but it needs the internet: it reads Llama 3.1 8B's config.json from a public copy on Hugging Face.</p>
 <pre><code class="language-python"># How much memory Llama 3.1 8B's KV cache takes, worked out from the model's own config.json.
 import json, urllib.request
-URL = &quot;https://huggingface.co/unsloth/Meta-Llama-3.1-8B/resolve/main/config.json&quot;
+URL = &quot;https://huggingface.co/unsloth/Meta-Llama-3.1-8B/resolve/e9a141a/config.json&quot;
 c = json.load(urllib.request.urlopen(URL))
 head = c.get(&quot;head_dim&quot;) or c[&quot;hidden_size&quot;] // c[&quot;num_attention_heads&quot;]
 per_token = 2 * c[&quot;num_hidden_layers&quot;] * c[&quot;num_key_value_heads&quot;] * head * 2   # a key and a value, 2 bytes a number

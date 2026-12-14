@@ -30,7 +30,7 @@ Paste this into Python 3, after `pip install tiktoken`. It needs the internet: i
 # GPT-2's learned numbers for one token, read from its public file on Hugging Face.
 import json, struct, urllib.request
 import tiktoken
-URL = "https://huggingface.co/openai-community/gpt2/resolve/main/model.safetensors"
+URL = "https://huggingface.co/openai-community/gpt2/resolve/607a30d/model.safetensors"
 def read(start, length):
     ask = urllib.request.Request(URL, headers={"Range": f"bytes={start}-{start + length - 1}"})
     return urllib.request.urlopen(ask).read()

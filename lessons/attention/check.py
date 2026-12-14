@@ -11,8 +11,8 @@ transformers.logging.set_verbosity_error()   # the model's loading messages go t
 # ---- Part A: printed in the lesson ----
 # Show where one attention head in a small AI model looks, from the word "it".
 from transformers import AutoModelForCausalLM, AutoTokenizer
-tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
-model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", attn_implementation="eager")
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae5576")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae5576", attn_implementation="eager")
 ids = tok("The animal didn't cross the street because it", return_tensors="pt").input_ids
 shares = model(ids, output_attentions=True).attentions[5][0, 5, -1]   # layer 5, head 5 (counting from 0), from the last token, "it"
 cells = [f"{tok.decode([t]):>8} {s.item():4.0%}" for t, s in zip(ids[0], shares)]

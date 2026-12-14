@@ -33,7 +33,7 @@ Paste this into Python 3. It needs nothing else installed, but it needs the inte
 ```python
 # How much memory Llama 3.1 8B's KV cache takes, worked out from the model's own config.json.
 import json, urllib.request
-URL = "https://huggingface.co/unsloth/Meta-Llama-3.1-8B/resolve/main/config.json"
+URL = "https://huggingface.co/unsloth/Meta-Llama-3.1-8B/resolve/e9a141a/config.json"
 c = json.load(urllib.request.urlopen(URL))
 head = c.get("head_dim") or c["hidden_size"] // c["num_attention_heads"]
 per_token = 2 * c["num_hidden_layers"] * c["num_key_value_heads"] * head * 2   # a key and a value, 2 bytes a number

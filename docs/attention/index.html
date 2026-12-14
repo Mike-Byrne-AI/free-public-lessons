@@ -51,8 +51,8 @@
 <p>Paste this into Python 3, after <code>pip install torch transformers</code>. The first run downloads Qwen2.5-0.5B-Instruct from Hugging Face, about 1 GB.</p>
 <pre><code class="language-python"># Show where one attention head in a small AI model looks, from the word &quot;it&quot;.
 from transformers import AutoModelForCausalLM, AutoTokenizer
-tok = AutoTokenizer.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;)
-model = AutoModelForCausalLM.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;, attn_implementation=&quot;eager&quot;)
+tok = AutoTokenizer.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;, revision=&quot;7ae5576&quot;)
+model = AutoModelForCausalLM.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;, revision=&quot;7ae5576&quot;, attn_implementation=&quot;eager&quot;)
 ids = tok(&quot;The animal didn't cross the street because it&quot;, return_tensors=&quot;pt&quot;).input_ids
 shares = model(ids, output_attentions=True).attentions[5][0, 5, -1]   # layer 5, head 5 (counting from 0), from the last token, &quot;it&quot;
 cells = [f&quot;{tok.decode([t]):&gt;8} {s.item():4.0%}&quot; for t, s in zip(ids[0], shares)]

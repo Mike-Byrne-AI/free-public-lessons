@@ -51,8 +51,8 @@
 <pre><code class="language-python"># A small AI agent: a model, one tool and a loop. The model only writes text; the loop runs the tool it asks for.
 import json, re
 from transformers import AutoModelForCausalLM, AutoTokenizer
-tok = AutoTokenizer.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;)
-model = AutoModelForCausalLM.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;)
+tok = AutoTokenizer.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;, revision=&quot;7ae5576&quot;)
+model = AutoModelForCausalLM.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;, revision=&quot;7ae5576&quot;)
 def multiply(a: int, b: int) -&gt; int:
     &quot;&quot;&quot;Multiply two whole numbers.
 

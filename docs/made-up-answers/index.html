@@ -47,8 +47,8 @@
 <pre><code class="language-python"># Ask a small AI model how many moons Mars has, then show its chances for the word after &quot;Mars has&quot;.
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-tok = AutoTokenizer.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;)
-model = AutoModelForCausalLM.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;, dtype=torch.float32)
+tok = AutoTokenizer.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;, revision=&quot;7ae5576&quot;)
+model = AutoModelForCausalLM.from_pretrained(&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;, revision=&quot;7ae5576&quot;, dtype=torch.float32)
 ask = tok.apply_chat_template([{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;How many moons does Mars have?&quot;}], add_generation_prompt=True, return_dict=True, return_tensors=&quot;pt&quot;)
 out = model.generate(**ask, max_new_tokens=30, do_sample=False, output_scores=True, return_dict_in_generate=True)
 words = [tok.decode(i) for i in out.sequences[0][ask[&quot;input_ids&quot;].shape[1]:]]

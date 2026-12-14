@@ -12,8 +12,8 @@ transformers.logging.set_verbosity_error()   # the model's loading messages go t
 # Ask a small AI model how many moons Mars has, then show its chances for the word after "Mars has".
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
-model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", dtype=torch.float32)
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae5576")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae5576", dtype=torch.float32)
 ask = tok.apply_chat_template([{"role": "user", "content": "How many moons does Mars have?"}], add_generation_prompt=True, return_dict=True, return_tensors="pt")
 out = model.generate(**ask, max_new_tokens=30, do_sample=False, output_scores=True, return_dict_in_generate=True)
 words = [tok.decode(i) for i in out.sequences[0][ask["input_ids"].shape[1]:]]

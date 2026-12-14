@@ -46,7 +46,7 @@
 <pre><code class="language-python"># GPT-2's learned numbers for one token, read from its public file on Hugging Face.
 import json, struct, urllib.request
 import tiktoken
-URL = &quot;https://huggingface.co/openai-community/gpt2/resolve/main/model.safetensors&quot;
+URL = &quot;https://huggingface.co/openai-community/gpt2/resolve/607a30d/model.safetensors&quot;
 def read(start, length):
     ask = urllib.request.Request(URL, headers={&quot;Range&quot;: f&quot;bytes={start}-{start + length - 1}&quot;})
     return urllib.request.urlopen(ask).read()

@@ -40,8 +40,8 @@ Or build a tiny agent yourself. Paste this into Python 3, after `pip install tor
 # A small AI agent: a model, one tool and a loop. The model only writes text; the loop runs the tool it asks for.
 import json, re
 from transformers import AutoModelForCausalLM, AutoTokenizer
-tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
-model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae5576")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", revision="7ae5576")
 def multiply(a: int, b: int) -> int:
     """Multiply two whole numbers.
 
