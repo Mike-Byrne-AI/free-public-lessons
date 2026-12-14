@@ -61,16 +61,19 @@ def multiply(a: int, b: int) -&gt; int:
         b: The second number.
     &quot;&quot;&quot;
     return a * b
+
+tools = {&quot;multiply&quot;: multiply}   # every tool the app offers, by name
 chat = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is 4821 times 7394?&quot;}]
 for step in range(5):   # stop after five steps, whatever happens
-    ask = tok.apply_chat_template(chat, tools=[multiply], add_generation_prompt=True, return_dict=True, return_tensors=&quot;pt&quot;)
+    ask = tok.apply_chat_template(chat, tools=list(tools.values()), add_generation_prompt=True, return_dict=True, return_tensors=&quot;pt&quot;)
     reply = tok.decode(model.generate(**ask, max_new_tokens=100, do_sample=False)[0][ask[&quot;input_ids&quot;].shape[1]:], skip_special_tokens=True)
     print(&quot;model:&quot;, reply)
     call = re.search(r&quot;&lt;tool_call&gt;(.*?)&lt;/tool_call&gt;&quot;, reply, re.S)
     if not call:
         break   # no tool asked for: this reply is the answer
-    result = multiply(**json.loads(call.group(1))[&quot;arguments&quot;])
-    print(&quot;app: multiply gives&quot;, result)
+    request = json.loads(call.group(1))
+    result = tools[request[&quot;name&quot;]](**request[&quot;arguments&quot;])   # run the tool the model named
+    print(&quot;app:&quot;, request[&quot;name&quot;], &quot;gives&quot;, result)
     chat += [{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply}, {&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: str(result)}]</code></pre>
 <p>What you should see:</p>
 <pre><code>model: &lt;tool_call&gt;
@@ -78,7 +81,7 @@ for step in range(5):   # stop after five steps, whatever happens
 &lt;/tool_call&gt;
 app: multiply gives 35646474
 model: The product of 4821 and 7394 is 35646474.</code></pre>
-<p>The model's first reply is a request, not an answer. The app runs it, and the model's second reply uses the result. On another computer or version, the model's words may differ a little. Change the question, or add a second tool, to see what the model asks for.</p>
+<p>The model's first reply is a request, not an answer. The app runs it, and the model's second reply uses the result. On another computer or version, the model's words may differ a little. Change the question, or add a <code>subtract</code> tool, to see what the model asks for.</p>
 <h2>Sources and checks</h2>
 <ul><li>Anthropic (2024), <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>. Agents &quot;are typically just LLMs using tools based on environmental feedback in a loop&quot;; stopping conditions, &quot;such as a maximum number of iterations&quot;, keep control.</li><li>Anthropic, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">How tool use works</a> and <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Tool use with Claude</a> (Claude API docs). Each tool call is a round trip (&quot;the model asks, you execute, you report back, the model continues&quot;); with tools, the API adds a special system prompt for the model that enables tool use. <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Handle tool calls</a>: &quot;Add a <code>user</code> message with one <code>tool_result</code> block for each <code>tool_use</code> block&quot;.</li><li>Anthropic, <a href="https://code.claude.com/docs/en/permissions">Configure permissions</a> (Claude Code docs). Allow rules &quot;let Claude Code use the specified tool without manual approval&quot;; deny rules &quot;prevent Claude Code from using the specified tool&quot;.</li><li>Schick et al. (2023), <a href="https://arxiv.org/abs/2302.04761">Toolformer: Language Models Can Teach Themselves to Use Tools</a>. Language models &quot;struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel&quot;; its tools include a calculator.</li><li>Qwen, <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct">Qwen2.5-0.5B-Instruct</a> (Apache 2.0): the model, and its chat template, which writes the tool list and the <code>&lt;tool_call&gt;</code> rule into what the model reads.</li></ul>
 <p>Computed by check.py: what Try it prints, the product 35,646,474, the tool list and the <code>&lt;tool_call&gt;</code> rule in what the model reads, the same model's answer without the tool (34,591,289) and its first line of working (5000 minus 79 for 4821; 5000 minus 79 is 4921), the download's size, the model's license, the tool's result written into a user turn by Qwen2.5's chat template, every quote above found in its source, and, in one live run, Claude Code's four tool calls for the quick Try it, each result sent back in a user message, the poems' word counts (12, 23 and 51 words) and its answer.</p>

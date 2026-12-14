@@ -25,7 +25,7 @@ import torch
 print()
 print("---- Part B ----")
 print("torch", torch.__version__, "| transformers", transformers.__version__, "| Python", sys.version.split()[0],
-      "| device: CPU" if not torch.cuda.is_available() else "| device: GPU")
+      "| device: GPU" if next(model.parameters()).is_cuda else "| device: CPU")   # where the model really is
 cfg = model.config
 print("layers:", cfg.num_hidden_layers, "| attention heads in each:", cfg.num_attention_heads,
       "| in all:", cfg.num_hidden_layers * cfg.num_attention_heads)

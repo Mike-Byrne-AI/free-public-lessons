@@ -23,16 +23,19 @@ def multiply(a: int, b: int) -> int:
         b: The second number.
     """
     return a * b
+
+tools = {"multiply": multiply}   # every tool the app offers, by name
 chat = [{"role": "user", "content": "What is 4821 times 7394?"}]
 for step in range(5):   # stop after five steps, whatever happens
-    ask = tok.apply_chat_template(chat, tools=[multiply], add_generation_prompt=True, return_dict=True, return_tensors="pt")
+    ask = tok.apply_chat_template(chat, tools=list(tools.values()), add_generation_prompt=True, return_dict=True, return_tensors="pt")
     reply = tok.decode(model.generate(**ask, max_new_tokens=100, do_sample=False)[0][ask["input_ids"].shape[1]:], skip_special_tokens=True)
     print("model:", reply)
     call = re.search(r"<tool_call>(.*?)</tool_call>", reply, re.S)
     if not call:
         break   # no tool asked for: this reply is the answer
-    result = multiply(**json.loads(call.group(1))["arguments"])
-    print("app: multiply gives", result)
+    request = json.loads(call.group(1))
+    result = tools[request["name"]](**request["arguments"])   # run the tool the model named
+    print("app:", request["name"], "gives", result)
     chat += [{"role": "assistant", "content": reply}, {"role": "tool", "content": str(result)}]
 
 # ---- Part B: everything else the lesson states as a number or a check ----
@@ -41,7 +44,7 @@ import torch
 print()
 print("---- Part B ----")
 print("torch", torch.__version__, "| transformers", transformers.__version__, "| Python", sys.version.split()[0],
-      "| device: CPU" if not torch.cuda.is_available() else "| device: GPU")
+      "| device: GPU" if next(model.parameters()).is_cuda else "| device: CPU")   # where the model really is
 print("steps the loop ran:", step + 1, "| replies that asked for a tool:", sum(1 for m in chat if m["role"] == "tool"))
 print("4821 x 7394 =", f"{4821 * 7394:,}", "| the model's last reply has it:", str(4821 * 7394) in reply)
 

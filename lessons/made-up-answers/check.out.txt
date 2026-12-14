@@ -4,7 +4,7 @@ after "Mars has", no: 14%
 after "Mars has", two: 8%
 
 ---- Part B ----
-torch 2.6.0+cu124 | transformers 4.57.3 | Python 3.11.9 | device: GPU
+torch 2.6.0+cu124 | transformers 4.57.3 | Python 3.11.9 | device: CPU
 the model's own settings: do_sample True | temperature 0.7 | top_k 20 | top_p 0.8 | repetition_penalty 1.1
 the token after "Mars has": the model wrote ' one' | top five, after repetition_penalty: ' one' 44.5%, ' ' 16.6%, ' no' 14.3%, ' two' 8.4%, ' only' 3.2%
   every token it wrote was the most likely one then (greedy): True
@@ -21,6 +21,7 @@ by chance, seed 6: Mars has no natural satellites orbiting around it, and there 
 by chance, seed 7: Mars has one moon, Phobos.
 by chance, seed 8: Mars has no natural satellites orbiting it.
 by chance, seed 9: Mars has one natural satellite called Phobos.
+Try it without do_sample=False (seed 0), the three chances: one 69%, no 14%, two 0%
 "Mars has one" goes on: ' moon, Phobos.'
 "Mars has no" goes on: ' natural satellites or moons. The planet is primarily composed of rock and dust,'
 "Mars has two" goes on: ' natural satellites: Phobos and Deimos. These moons orbit around the'

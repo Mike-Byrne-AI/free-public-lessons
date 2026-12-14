@@ -58,6 +58,7 @@ def ask(chat):
     a = tok.apply_chat_template(chat, add_generation_prompt=True, return_dict=True, return_tensors=&quot;pt&quot;)
     n = a[&quot;input_ids&quot;].shape[1]
     return n, tok.decode(model.generate(**a, max_new_tokens=40, do_sample=False)[0][n:], skip_special_tokens=True)
+
 count = lambda text: len(tok(text).input_ids)
 question = {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is your name?&quot;}
 read, reply = ask([question])
@@ -66,6 +67,7 @@ yours = count(question[&quot;content&quot;])
 print(f&quot;The model read {read} tokens:&quot;)
 for part, n in [(&quot;system prompt&quot;, system), (&quot;who's speaking&quot;, read - system - yours), (&quot;your question&quot;, yours)]:
     print(f&quot;{part:&lt;15}{n:&gt;2} &quot; + &quot;█&quot; * n)
+
 print(&quot;It said:&quot;, textwrap.shorten(reply, 34, placeholder=&quot;…&quot;))
 pip = {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are Pip, a helper made by a small bakery.&quot;}
 print(&quot;As Pip:&quot;, textwrap.shorten(ask([pip, question])[1], 34, placeholder=&quot;…&quot;))</code></pre>

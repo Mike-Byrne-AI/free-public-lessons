@@ -46,6 +46,9 @@ Save this as `new_job.py` and run it in Python 3 with a template folder and a na
 # Start a new job from a template folder, then list what is still to fill in.
 import shutil, sys
 from pathlib import Path
+if len(sys.argv) != 3 or not Path(sys.argv[1]).is_dir() or Path(sys.argv[2]).exists():
+    sys.exit("Run it as: python new_job.py <template folder> <new job name>. The new name must not be taken yet.")
+
 template, job = Path(sys.argv[1]), Path(sys.argv[2])
 shutil.copytree(template, job)
 files = [p for p in sorted(job.rglob("*"), key=str) if p.is_file()]

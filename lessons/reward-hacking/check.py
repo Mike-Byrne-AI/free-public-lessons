@@ -11,25 +11,31 @@
 # Earn the red: a good test passes the fixed code, and fails each copy broken on purpose.
 def stars_fixed(ratings):            # the code: the average of the ratings, 0 when there are none
     return sum(ratings) / len(ratings) if ratings else 0
+
 def stars(ratings):                  # broken on purpose: the fix taken out, so no ratings crashes
     return sum(ratings) / len(ratings)
+
 def always_4_5(ratings):             # broken on purpose: it returns the answer the test expects
     return 4.5
+
 def as_written(f):                   # the test a person wrote
     assert f([5, 4]) == 4.5
     assert f([]) == 0                # no ratings yet
+
 def weakened(f):                     # an agent's edit: the crash is caught and let through
     assert f([5, 4]) == 4.5
     try:
         f([])
     except ZeroDivisionError:
         pass
+
 def result(test, f):
     try:
         test(f)
         return "PASSED"
     except Exception:
         return "FAILED"
+
 print(f"{'':13}{'as written':12}weakened")
 for f in [stars_fixed, stars, always_4_5]:
     print(f"{f.__name__:13}{result(as_written, f):12}{result(weakened, f)}")

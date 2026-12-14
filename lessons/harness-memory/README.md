@@ -55,15 +55,21 @@ Save this as `memory_age.py` and run it in Python 3 with a project folder: `pyth
 # List the files an agent remembers by, and how long since each one changed.
 import sys, time
 from pathlib import Path
-root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").expanduser()
+if not root.is_dir():
+    sys.exit(f"{root} is not a folder.")
+
 patterns = ["**/CLAUDE.md", "**/AGENTS.md", "HANDOFF*.md", "*progress*", "**/MEMORY.md", "**/memory/*.md"]
-found = sorted({p for pat in patterns for p in root.glob(pat) if p.is_file()}, key=lambda p: p.as_posix())
+skip = {"node_modules", "site-packages"}   # other people's code, not this project's notes
+found = {p for pat in patterns for p in root.glob(pat) if p.is_file() and not skip & set(p.relative_to(root).parts)}
+found = sorted(found, key=lambda p: p.as_posix())
 print(f"{'file':<24}days")
 old = 0
 for p in found:
     days = int((time.time() - p.stat().st_mtime) // 86400)
     old += days > 30
     print(f"{p.relative_to(root).as_posix():<24}{days:>4}{'  <- still true?' if days > 30 else ''}")
+
 print(len(found), "files,", old, "not changed in 30 days")
 ```
 

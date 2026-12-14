@@ -28,7 +28,7 @@ model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
 print()
 print("---- Part B ----")
 print("torch", torch.__version__, "| transformers", transformers.__version__, "| Python", sys.version.split()[0],
-      "| device: CPU" if not torch.cuda.is_available() else "| device: GPU")
+      "| device: GPU" if next(model.parameters()).is_cuda else "| device: CPU")   # where the model really is
 
 # Try it's bug and its fix: is_positive(0) with the bug gives True, and with a third test, "is_positive(0) == False", the
 # code with the bug fails a test while the real code still passes.

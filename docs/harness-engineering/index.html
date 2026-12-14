@@ -57,11 +57,15 @@
 <pre><code class="language-python"># List the parts of an AI agent harness that a project folder has.
 import json, sys
 from pathlib import Path
-root = Path(sys.argv[1] if len(sys.argv) &gt; 1 else &quot;.&quot;)
+root = Path(sys.argv[1] if len(sys.argv) &gt; 1 else &quot;.&quot;).expanduser()
+if not root.is_dir():
+    sys.exit(f&quot;{root} is not a folder.&quot;)
+
 def find(*patterns):
     return sorted(p.relative_to(root).as_posix() for pat in patterns for p in root.glob(pat))
+
 hooks = [h for f in find(&quot;.claude/settings*.json&quot;)
-         for groups in json.loads((root / f).read_text()).get(&quot;hooks&quot;, {}).values()
+         for groups in json.loads((root / f).read_text(encoding=&quot;utf-8-sig&quot;)).get(&quot;hooks&quot;, {}).values()
          for g in groups for h in g.get(&quot;hooks&quot;, [])]
 parts = {
     &quot;Instructions&quot;: find(&quot;CLAUDE.md&quot;, &quot;AGENTS.md&quot;),
@@ -74,6 +78,7 @@ parts = {
 rows = [f&quot;{name:&lt;15}{len(found) or '-':&gt;2}&quot; for name, found in parts.items()]
 for left, right in zip(rows[:3], rows[3:]):   # two columns of three
     print(left, &quot;   &quot;, right)
+
 print(sum(map(bool, parts.values())), &quot;of&quot;, len(parts), &quot;parts&quot;)</code></pre>
 <p>On a small example project that check.py builds, it prints this.</p>
 <p>What you should see:</p>

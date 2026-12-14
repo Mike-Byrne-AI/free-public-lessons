@@ -55,7 +55,8 @@ if path.endswith(&quot;README.md&quot;):
     sys.exit(2)   # exit code 2 blocks the call, and the message goes back to the model</code></pre>
 <p>Then turn it on for Edit and Write in <code>.claude/settings.json</code> (on Windows, write <code>python</code> for <code>python3</code>):</p>
 <pre><code class="language-json">{ &quot;hooks&quot;: { &quot;PreToolUse&quot;: [ { &quot;matcher&quot;: &quot;Edit|Write&quot;,
-  &quot;hooks&quot;: [ { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 \&quot;$CLAUDE_PROJECT_DIR/.claude/hooks/lock_readme.py\&quot;&quot; } ] } ] } }</code></pre>
+  &quot;hooks&quot;: [ { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3&quot;,
+    &quot;args&quot;: [&quot;${CLAUDE_PROJECT_DIR}/.claude/hooks/lock_readme.py&quot;] } ] } ] } }</code></pre>
 <p>Before you start Claude Code, test the hook by hand. Paste this into Python 3, run from the same folder:</p>
 <pre><code class="language-python"># Hand the hook two edits, the way Claude Code does, and print what it answers.
 import json, subprocess, sys
@@ -72,7 +73,7 @@ notes.md 0 allowed</code></pre>
 <h2>Sources and checks</h2>
 <ul><li>Anthropic, <a href="https://code.claude.com/docs/en/hooks-guide">Automate actions with hooks</a> (Claude Code docs). Hooks give &quot;deterministic control: certain actions always happen rather than relying on the LLM to choose to run them&quot;; the hook events (How hooks work); exit code 2 blocks the action and its message becomes Claude's feedback, exit 0 leaves the call to the normal permission flow, any other code lets it proceed, and a UserPromptSubmit hook can add text to Claude's context (Read input and return output); shell commands can still change a file an Edit hook protects (Block edits to protected files); a hook's deny holds in every permission mode (Hooks and permission modes).</li><li>Anthropic, <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a> (Claude Code docs). CLAUDE.md is context, not enforced configuration, and there's no guarantee of strict compliance.</li></ul>
 <p>Computed by check.py: the hook's answers to the two edits (exit code 2 and 0) and to a Windows path, the hook taken word for word from this page, the hook events counted in the guide's table, every quote above found in the docs, and the live test: Claude Code tried to edit README.md, the hook denied the edit, and the file stayed unchanged.</p>
-<p><strong>How this was checked</strong> (2026-12-10): check.py ran on Python 3.11.9, reading Claude Code's docs that day. The live test ran Claude Code 2.1.330 once, with the Haiku model, in a throwaway folder.</p>
+<p><strong>How this was checked</strong> (2026-12-10, and again 2026-12-13 for the settings and the live test): check.py ran on Python 3.11.9, reading Claude Code's docs that day. The live test ran Claude Code 2.1.330 once, with the Haiku model, in a throwaway folder.</p>
 <h2>License</h2>
 <p>Words, picture, Reel and music: CC0 1.0. Code: MIT-0. Copy, change and share anywhere, with no credit needed.</p>
 <footer class="foot"><a href="../">All lessons</a> · <a href="https://github.com/Mike-Byrne-AI/free-public-lessons/tree/main/lessons/hooks">This lesson's files on GitHub</a></footer>

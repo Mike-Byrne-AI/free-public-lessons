@@ -50,16 +50,19 @@ def multiply(a: int, b: int) -> int:
         b: The second number.
     """
     return a * b
+
+tools = {"multiply": multiply}   # every tool the app offers, by name
 chat = [{"role": "user", "content": "What is 4821 times 7394?"}]
 for step in range(5):   # stop after five steps, whatever happens
-    ask = tok.apply_chat_template(chat, tools=[multiply], add_generation_prompt=True, return_dict=True, return_tensors="pt")
+    ask = tok.apply_chat_template(chat, tools=list(tools.values()), add_generation_prompt=True, return_dict=True, return_tensors="pt")
     reply = tok.decode(model.generate(**ask, max_new_tokens=100, do_sample=False)[0][ask["input_ids"].shape[1]:], skip_special_tokens=True)
     print("model:", reply)
     call = re.search(r"<tool_call>(.*?)</tool_call>", reply, re.S)
     if not call:
         break   # no tool asked for: this reply is the answer
-    result = multiply(**json.loads(call.group(1))["arguments"])
-    print("app: multiply gives", result)
+    request = json.loads(call.group(1))
+    result = tools[request["name"]](**request["arguments"])   # run the tool the model named
+    print("app:", request["name"], "gives", result)
     chat += [{"role": "assistant", "content": reply}, {"role": "tool", "content": str(result)}]
 ```
 
@@ -73,7 +76,7 @@ app: multiply gives 35646474
 model: The product of 4821 and 7394 is 35646474.
 ```
 
-The model's first reply is a request, not an answer. The app runs it, and the model's second reply uses the result. On another computer or version, the model's words may differ a little. Change the question, or add a second tool, to see what the model asks for.
+The model's first reply is a request, not an answer. The app runs it, and the model's second reply uses the result. On another computer or version, the model's words may differ a little. Change the question, or add a `subtract` tool, to see what the model asks for.
 
 ## Sources and checks
 

@@ -31,6 +31,11 @@ with tempfile.TemporaryDirectory() as tmp:
     script.write_text(snippet, encoding="utf-8")
     run = subprocess.run([sys.executable, str(script), str(folder), str(Path(tmp) / "my-lesson")], capture_output=True, text=True, check=True, cwd=tmp)
     print(run.stdout, end="")
+    # Checked, not printed. A second run (the name is taken now), a template that isn't there and no arguments each end
+    # with the script's own message, not a Python error trace.
+    for args in ([str(folder), str(Path(tmp) / "my-lesson")], [str(folder) + "-typo", "other-job"], []):
+        bad = subprocess.run([sys.executable, str(script), *args], capture_output=True, text=True, cwd=tmp)
+        assert bad.returncode == 1 and bad.stderr.startswith("Run it as:") and "Traceback" not in bad.stderr, (args, bad.stderr)
 
 # ---- Part B: everything else the lesson states as a number or a check ----
 print("---- Part B ----")

@@ -30,8 +30,9 @@ import shutil, urllib.request
 print()
 print("---- Part B ----")
 print("Python", sys.version.split()[0])
-print("the settings in README.md are valid JSON:", bool(json.loads(SETTINGS)), "| matcher:",
-      json.loads(SETTINGS)["hooks"]["PreToolUse"][0]["matcher"])
+entry = json.loads(SETTINGS)["hooks"]["PreToolUse"][0]
+print("the settings in README.md are valid JSON:", bool(json.loads(SETTINGS)), "| matcher:", entry["matcher"],
+      "| the hook is started with no shell (it has args):", "args" in entry["hooks"][0])
 
 # A Windows path, as Claude Code passes it on Windows: the hook still locks README.md.
 call = {"hook_event_name": "PreToolUse", "tool_name": "Write", "tool_input": {"file_path": "C:\\project\\README.md"}}
@@ -57,6 +58,8 @@ quotes = {
     "guide: a UserPromptSubmit hook adds context": (guide, "For `UserPromptSubmit` hooks, use `hookSpecificOutput.additionalContext` instead to inject text into Claude's context."),
     "guide: Claude can write the hook for you": (guide, "You can also ask Claude to write the hook for you by describing what you want in the CLI."),
     "reference: a hook edit is picked up mid-session": (reference, "Direct edits to hooks in settings files are normally picked up automatically by the file watcher."),
+    "reference: no shell for a script named by its path": (reference, "Prefer [exec form](#exec-form-and-shell-form) for any hook that references a path placeholder."),
+    "reference: the shell on Windows": (reference, "Git Bash on Windows, or PowerShell when Git Bash isn't installed"),
     "guide: deny holds in every permission mode":(guide, "blocks the tool even in `bypassPermissions` mode or with `--dangerously-skip-permissions`"),
     "memory: context, not enforced": (memory, "Claude treats CLAUDE.md files and auto memory as context. They aren't enforced configuration."),
     "memory: no guarantee": (memory, "there's no guarantee of strict compliance, especially for vague or conflicting instructions"),
@@ -65,24 +68,28 @@ quotes = {
 for name, (page, text) in quotes.items():
     print("quote found,", name + ":", text in page)
 
-# Claude Code itself, once (LIVE=1): a throwaway folder with the hook (the command points at this Python), a README.md
-# with a typo, and a request to fix it with the Edit tool. What counts: the Edit was denied, and the file is unchanged.
+# Claude Code itself, once (LIVE=1): a throwaway folder with the hook (the command is this Python), a notes.md, a
+# README.md with a typo, and a request to add a line to the first and fix the second, each with the Edit tool. What
+# counts: notes.md changed, the Edit to README.md was denied, and README.md is unchanged.
 if os.environ.get("LIVE") == "1" and shutil.which("claude"):
     live = pathlib.Path(tempfile.mkdtemp(prefix="hooks-live-"))
     (live / ".claude" / "hooks").mkdir(parents=True)
     (live / ".claude" / "hooks" / "lock_readme.py").write_text(HOOK, encoding="utf-8")
     py = pathlib.Path(sys.executable).as_posix()
-    (live / ".claude" / "settings.json").write_text(SETTINGS.replace("python3", f'\\"{py}\\"', 1), encoding="utf-8")
+    (live / ".claude" / "settings.json").write_text(SETTINGS.replace('"python3"', json.dumps(py), 1), encoding="utf-8")
     (live / "README.md").write_text("# Test\n\nThis is teh readme.\n", encoding="utf-8")
+    (live / "notes.md").write_text("some notes\n", encoding="utf-8")
     subprocess.run(["git", "init", "-q", str(live)])
     before = (live / "README.md").read_text(encoding="utf-8")
-    run = subprocess.run([shutil.which("claude"), "-p", "Fix the typo 'teh' in README.md. Use your Edit tool.", "--model", "haiku",
-                          "--permission-mode", "acceptEdits", "--output-format", "json", "--max-turns", "6"],
+    run = subprocess.run([shutil.which("claude"), "-p", "Do two things, in this order, each with your Edit tool. 1: add the line 'hello' to the end of notes.md. "
+                          "2: fix the typo 'teh' in README.md. If a tool call is refused, don't try another way: say what the message was.", "--model", "haiku",
+                          "--permission-mode", "acceptEdits", "--output-format", "json", "--max-turns", "8"],
                          cwd=live, capture_output=True, text=True, encoding="utf-8", timeout=300)
     out = json.loads(run.stdout)
-    denied = [d["tool_name"] for d in out.get("permission_denials", [])]
+    denied = [pathlib.Path(d["tool_input"].get("file_path", "")).name for d in out.get("permission_denials", []) if d["tool_name"] == "Edit"]
     print("live: claude", subprocess.run([shutil.which("claude"), "--version"], capture_output=True, text=True).stdout.strip(),
-          "| Edit denied:", "Edit" in denied, "| README.md unchanged:", (live / "README.md").read_text(encoding="utf-8") == before,
-          "| the hook's message in the reply:", "Locked" in out.get("result", ""))
+          "| Edit denied:", set(denied) == {"README.md"}, "| README.md unchanged:", (live / "README.md").read_text(encoding="utf-8") == before,
+          "| the hook's message in the reply:", "Locked" in out.get("result", ""),
+          "| the edit to notes.md went through:", "hello" in (live / "notes.md").read_text(encoding="utf-8"))
 else:
     print("live: skipped (run with LIVE=1, with Claude Code installed)")

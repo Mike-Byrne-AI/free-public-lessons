@@ -58,7 +58,7 @@ What you should see:
   street   3%   because   2%        it   2%
 ```
 
-The shares add up to 100%, and most go to 'animal'. "didn't" is two tokens. Change the sentence to "The car hit the wall because it" to see this head pick 'car'. Change the two 5s to see what other heads do.
+The shares add up to 100%, and most go to 'animal'. "didn't" is two tokens. Change the sentence to "The car hit the wall because it" to see this head pick 'car'. Change the two 5s to see what other heads do. On another computer or version, the shares may differ a little.
 
 ## Sources and checks
 

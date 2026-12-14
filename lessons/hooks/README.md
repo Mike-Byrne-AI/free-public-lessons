@@ -46,7 +46,8 @@ Then turn it on for Edit and Write in `.claude/settings.json` (on Windows, write
 
 ```json
 { "hooks": { "PreToolUse": [ { "matcher": "Edit|Write",
-  "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/lock_readme.py\"" } ] } ] } }
+  "hooks": [ { "type": "command", "command": "python3",
+    "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/lock_readme.py"] } ] } ] } }
 ```
 
 Before you start Claude Code, test the hook by hand. Paste this into Python 3, run from the same folder:
@@ -76,7 +77,7 @@ Exit code 2 blocks the edit to README.md, and 0 lets notes.md through. Now start
 
 Computed by check.py: the hook's answers to the two edits (exit code 2 and 0) and to a Windows path, the hook taken word for word from this page, the hook events counted in the guide's table, every quote above found in the docs, and the live test: Claude Code tried to edit README.md, the hook denied the edit, and the file stayed unchanged.
 
-**How this was checked** (2026-12-10): check.py ran on Python 3.11.9, reading Claude Code's docs that day. The live test ran Claude Code 2.1.330 once, with the Haiku model, in a throwaway folder.
+**How this was checked** (2026-12-10, and again 2026-12-13 for the settings and the live test): check.py ran on Python 3.11.9, reading Claude Code's docs that day. The live test ran Claude Code 2.1.330 once, with the Haiku model, in a throwaway folder.
 
 ## License
 

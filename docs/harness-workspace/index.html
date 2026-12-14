@@ -54,6 +54,9 @@
 <pre><code class="language-python"># Start a new job from a template folder, then list what is still to fill in.
 import shutil, sys
 from pathlib import Path
+if len(sys.argv) != 3 or not Path(sys.argv[1]).is_dir() or Path(sys.argv[2]).exists():
+    sys.exit(&quot;Run it as: python new_job.py &lt;template folder&gt; &lt;new job name&gt;. The new name must not be taken yet.&quot;)
+
 template, job = Path(sys.argv[1]), Path(sys.argv[2])
 shutil.copytree(template, job)
 files = [p for p in sorted(job.rglob(&quot;*&quot;), key=str) if p.is_file()]

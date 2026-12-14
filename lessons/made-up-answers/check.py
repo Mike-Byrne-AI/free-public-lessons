@@ -13,7 +13,7 @@ transformers.logging.set_verbosity_error()   # the model's loading messages go t
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
-model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", dtype=torch.float32)
 ask = tok.apply_chat_template([{"role": "user", "content": "How many moons does Mars have?"}], add_generation_prompt=True, return_dict=True, return_tensors="pt")
 out = model.generate(**ask, max_new_tokens=30, do_sample=False, output_scores=True, return_dict_in_generate=True)
 words = [tok.decode(i) for i in out.sequences[0][ask["input_ids"].shape[1]:]]
@@ -28,7 +28,7 @@ import html, json, re, sys, urllib.request
 print()
 print("---- Part B ----")
 print("torch", torch.__version__, "| transformers", transformers.__version__, "| Python", sys.version.split()[0],
-      "| device: CPU" if not torch.cuda.is_available() else "| device: GPU")
+      "| device: GPU" if next(model.parameters()).is_cuda else "| device: CPU")   # where the model really is
 start, ids = ask["input_ids"].shape[1], out.sequences[0]
 k += start
 
@@ -53,6 +53,16 @@ for seed in range(10):
     torch.manual_seed(seed)
     r = tok.decode(model.generate(**ask, max_new_tokens=50)[0][start:], skip_special_tokens=True)
     print(f"by chance, seed {seed}:", re.split(r"(?<=[.!?])\s", r.strip(), maxsplit=1)[0])
+
+# Try it with do_sample=False taken out: the model's own settings (temperature, top_k, top_p) reshape the chances
+# before each pick, so the three chances Try it prints change too. One run, seed 0.
+torch.manual_seed(0)
+own = model.generate(**ask, max_new_tokens=30, output_scores=True, return_dict_in_generate=True)
+own_words = [tok.decode(i) for i in own.sequences[0][start:]]
+j = next(i for i in range(len(own_words)) if "".join(own_words[:i]).endswith("Mars has"))
+own_chances = torch.softmax(own.scores[j][0], dim=-1)
+print("Try it without do_sample=False (seed 0), the three chances:",
+      ", ".join(f"{w.strip()} {own_chances[tok.encode(w)[0]]:.0%}" for w in [" one", " no", " two"]))
 
 # Where each pick leads: the reply up to "Mars has", each of the three tokens, then written on (greedy).
 for word in [" one", " no", " two"]:

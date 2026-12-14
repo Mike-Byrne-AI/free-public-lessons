@@ -50,12 +50,14 @@ URL = &quot;https://huggingface.co/openai-community/gpt2/resolve/main/model.safe
 def read(start, length):
     ask = urllib.request.Request(URL, headers={&quot;Range&quot;: f&quot;bytes={start}-{start + length - 1}&quot;})
     return urllib.request.urlopen(ask).read()
+
 size = struct.unpack(&quot;&lt;Q&quot;, read(0, 8))[0]
 table = json.loads(read(8, size))[&quot;wte.weight&quot;]
 rows, width = table[&quot;shape&quot;]
-token = tiktoken.get_encoding(&quot;gpt2&quot;).encode(&quot; strawberry&quot;)[0]
+enc = tiktoken.get_encoding(&quot;gpt2&quot;)
+token = enc.encode(&quot; strawberry&quot;)[0]
 row = struct.unpack(f&quot;&lt;{width}f&quot;, read(8 + size + table[&quot;data_offsets&quot;][0] + token * width * 4, width * 4))
-print(&quot;' strawberry' is token&quot;, token, &quot;of&quot;, rows)
+print(repr(enc.decode([token])), &quot;is token&quot;, token, &quot;of&quot;, rows)
 print(&quot;its row has&quot;, len(row), &quot;numbers&quot;)
 print(&quot;first five:&quot;, *[round(x, 3) for x in row[:5]])</code></pre>
 <p>What you should see:</p>

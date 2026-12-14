@@ -53,11 +53,15 @@ Save this as `harness_check.py` and run it in Python 3 with a project folder: `p
 # List the parts of an AI agent harness that a project folder has.
 import json, sys
 from pathlib import Path
-root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").expanduser()
+if not root.is_dir():
+    sys.exit(f"{root} is not a folder.")
+
 def find(*patterns):
     return sorted(p.relative_to(root).as_posix() for pat in patterns for p in root.glob(pat))
+
 hooks = [h for f in find(".claude/settings*.json")
-         for groups in json.loads((root / f).read_text()).get("hooks", {}).values()
+         for groups in json.loads((root / f).read_text(encoding="utf-8-sig")).get("hooks", {}).values()
          for g in groups for h in g.get("hooks", [])]
 parts = {
     "Instructions": find("CLAUDE.md", "AGENTS.md"),
@@ -70,6 +74,7 @@ parts = {
 rows = [f"{name:<15}{len(found) or '-':>2}" for name, found in parts.items()]
 for left, right in zip(rows[:3], rows[3:]):   # two columns of three
     print(left, "   ", right)
+
 print(sum(map(bool, parts.values())), "of", len(parts), "parts")
 ```
 

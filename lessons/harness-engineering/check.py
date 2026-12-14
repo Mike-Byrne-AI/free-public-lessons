@@ -5,7 +5,7 @@
 # Part B checks every other number and quote the lesson states (it needs the internet: it reads the sources).
 # Run it and save what it prints: python check.py > check.out.txt
 # Its first lines must be exactly README.md's "What you should see" box: media/tools/allowed_text.py checks that.
-import datetime, html, json, re, subprocess, sys, tempfile, unicodedata, urllib.request
+import datetime, html, json, os, re, subprocess, sys, tempfile, unicodedata, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -32,6 +32,15 @@ with tempfile.TemporaryDirectory() as tmp:
     script.write_text(snippet, encoding="utf-8")
     run = subprocess.run([sys.executable, str(script), str(project)], capture_output=True, text=True, check=True)
     print(run.stdout, end="")
+    # Checked, not printed. A settings file that starts with a byte-order mark and holds a curly quote is read with
+    # Python's own default encoding (on Windows that isn't UTF-8; this computer's two UTF-8 settings are taken out).
+    # And a folder that isn't there gets a plain message, not "0 of 6 parts".
+    plain = {k: v for k, v in os.environ.items() if k not in ("PYTHONUTF8", "PYTHONIOENCODING")}
+    (project / ".claude" / "settings.json").write_bytes(b"\xef\xbb\xbf" + json.dumps({"hooks": {}, "note": chr(8221)}, ensure_ascii=False).encode("utf-8"))
+    marked = subprocess.run([sys.executable, str(script), str(project)], capture_output=True, text=True, env=plain)
+    assert marked.returncode == 0 and "4 of 6 parts" in marked.stdout, marked.stderr
+    typo = subprocess.run([sys.executable, str(script), str(project) + "-typo"], capture_output=True, text=True, env=plain)
+    assert typo.returncode == 1 and typo.stderr.strip().endswith("is not a folder."), typo.stderr
 
 # ---- Part B: everything else the lesson states as a number or a check ----
 print("---- Part B ----")

@@ -12,12 +12,14 @@ URL = "https://huggingface.co/openai-community/gpt2/resolve/main/model.safetenso
 def read(start, length):
     ask = urllib.request.Request(URL, headers={"Range": f"bytes={start}-{start + length - 1}"})
     return urllib.request.urlopen(ask).read()
+
 size = struct.unpack("<Q", read(0, 8))[0]
 table = json.loads(read(8, size))["wte.weight"]
 rows, width = table["shape"]
-token = tiktoken.get_encoding("gpt2").encode(" strawberry")[0]
+enc = tiktoken.get_encoding("gpt2")
+token = enc.encode(" strawberry")[0]
 row = struct.unpack(f"<{width}f", read(8 + size + table["data_offsets"][0] + token * width * 4, width * 4))
-print("' strawberry' is token", token, "of", rows)
+print(repr(enc.decode([token])), "is token", token, "of", rows)
 print("its row has", len(row), "numbers")
 print("first five:", *[round(x, 3) for x in row[:5]])
 

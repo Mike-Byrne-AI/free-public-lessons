@@ -8,7 +8,7 @@
 # where it is: set LESSON_HARNESS to its folder. Without them, it says so and skips those checks: neither is public.
 # Run it and save what it prints: python check.py > check.out.txt
 # Its first lines must be exactly README.md's "What you should see" box: media/tools/allowed_text.py checks that.
-import html, os, re, subprocess, sys, tempfile, time, unicodedata, urllib.request
+import html, os, re, shutil, subprocess, sys, tempfile, time, unicodedata, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -42,6 +42,19 @@ with tempfile.TemporaryDirectory() as tmp:
         (home / name).write_text("a note\n", encoding="utf-8")
     run_home = subprocess.run([sys.executable, str(script), str(home)], capture_output=True, text=True, check=True, cwd=tmp)
     home_found = sum(f"{n:<24}" in run_home.stdout or n + " " in run_home.stdout for n in notes)
+    # Checked, not printed. "~" becomes the home folder inside the script (Windows' own shells pass it on as typed), a
+    # package's files under node_modules are left out, and a folder that isn't there gets a plain message.
+    fake_home = Path(tmp) / "home"
+    shutil.copytree(home, fake_home / ".claude" / "projects")
+    at_home = dict(os.environ, HOME=str(fake_home), USERPROFILE=str(fake_home))
+    tilde = subprocess.run([sys.executable, str(script), "~/.claude/projects"], capture_output=True, text=True, env=at_home, cwd=tmp)
+    assert tilde.returncode == 0 and tilde.stdout == run_home.stdout, (tilde.stdout, tilde.stderr)
+    (folder / "node_modules" / "some-package").mkdir(parents=True)
+    (folder / "node_modules" / "some-package" / "AGENTS.md").write_text("a package's own file\n", encoding="utf-8")
+    again = subprocess.run([sys.executable, str(script), str(folder)], capture_output=True, text=True, cwd=tmp)
+    assert again.returncode == 0 and again.stdout == run.stdout, again.stdout
+    typo = subprocess.run([sys.executable, str(script), str(folder) + "-typo"], capture_output=True, text=True, cwd=tmp)
+    assert typo.returncode == 1 and typo.stderr.strip().endswith("is not a folder."), typo.stderr
 
 # ---- Part B: everything else the lesson states as a number or a check ----
 print("---- Part B ----")

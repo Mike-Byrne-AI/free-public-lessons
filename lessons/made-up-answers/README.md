@@ -33,7 +33,7 @@ Paste this into Python 3, after `pip install torch transformers`. The first run 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
-model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", dtype=torch.float32)
 ask = tok.apply_chat_template([{"role": "user", "content": "How many moons does Mars have?"}], add_generation_prompt=True, return_dict=True, return_tensors="pt")
 out = model.generate(**ask, max_new_tokens=30, do_sample=False, output_scores=True, return_dict_in_generate=True)
 words = [tok.decode(i) for i in out.sequences[0][ask["input_ids"].shape[1]:]]
@@ -53,7 +53,7 @@ after "Mars has", no: 14%
 after "Mars has", two: 8%
 ```
 
-The model picked the most likely token each time (do_sample=False), and still got it wrong. Take out `do_sample=False` and run it a few times: the model picks by chance, and the answer can change. On another computer or version, the reply may differ.
+The model picked the most likely token each time (do_sample=False), and still got it wrong. Take out `do_sample=False` and run it a few times: the model picks by chance, and the answer can change. The three chances come out different too (69%, 14% and 0% in my run), because the model's own settings reshape them before each pick. On another computer or version, the reply may differ.
 
 ## Sources and checks
 
@@ -68,7 +68,7 @@ The model picked the most likely token each time (do_sample=False), and still go
 
 Computed by check.py: what Try it prints, the 45%, 14% and 8% (after one of the model's own settings, which makes a token already in the text a little less likely; before it: 43%, 14% and 8%), the blank token's 17% and what comes after it ("2", 80% of the time), the ten replies picked by chance, where each of the three tokens leads, and every quote above found in its source.
 
-**How this was checked** (2026-12-11): check.py ran torch 2.6.0 and transformers 4.57.3 on Python 3.11.9, on a GPU, with Qwen2.5-0.5B-Instruct (revision 7ae5576) as Hugging Face served it that day.
+**How this was checked** (2026-12-11, and again 2026-12-13 for the chances without do_sample=False): check.py ran torch 2.6.0 and transformers 4.57.3 on Python 3.11.9, on a CPU, with Qwen2.5-0.5B-Instruct (revision 7ae5576) as Hugging Face served it that day.
 
 ## License
 
